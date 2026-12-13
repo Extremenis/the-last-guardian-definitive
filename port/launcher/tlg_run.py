@@ -1100,21 +1100,33 @@ def build_env(settings, extra=None):
 # 6 = those models with their own part labels: the same labels as the originals crash Options.
 # 7 = also the start menu's Exit row layout (same file).
 # 8 = the Exit row's own shape per language, a little wider: the disc's cuts off the first letter.
-MODELS_VERSION = 8
+# 9 = that shape for the language the game runs in only (the English one shows nothing in other
+#     languages, issue #164); the stamp's second word is that language, built again on a change.
+MODELS_VERSION = 9
 MOD_MODEL_KEYS = ('mod_horns', 'mod_foxtail')   # the mods that need the models
 
 
-def build_mod_models(data, force=False, game_dir=None):
+def build_mod_models(data, force=False, game_dir=None, language=None):
     """Mods > ICO horns and Foxtail toy: builds our own models (foxtail.py, horns included) into
     <user>/mods-builtin, where the game mounts them. Only called when the player turns one of them on.
+    language: the game's TLG_LANGUAGE number (the Exit row's shape follows it); None = the saved one.
     Returns None or the error text."""
     models = Path(data) / 'mods-builtin' / 'trico_other.psarc'
     stamp = models.with_suffix('.txt')
     try:
-        current = int(stamp.read_text().strip()) if stamp.is_file() else (1 if models.is_file() else 0)
+        words = stamp.read_text().split() if stamp.is_file() else []
+        current = int(words[0]) if words else (1 if models.is_file() else 0)
     except ValueError:
-        current = 0
-    if current >= MODELS_VERSION and models.is_file() and not force:
+        words, current = [], 0
+    try:
+        import menu_rows
+        if language is None:
+            language = game_language_environment(load_settings())['TLG_LANGUAGE']
+        code = menu_rows.language_code(language)
+    except Exception:  # noqa: BLE001 - the English shape then, as before
+        code = ''
+    built_for = words[1] if len(words) > 1 else ''
+    if current >= MODELS_VERSION and built_for == code and models.is_file() and not force:
         return None
     try:
         import foxtail
@@ -1123,13 +1135,13 @@ def build_mod_models(data, force=False, game_dir=None):
         import menu_rows
         rows, version = {}, MODELS_VERSION
         try:   # from the player's own disc; without it the menus have no Exit row (tlg_lua.cpp)
-            rows = menu_rows.build(game_dir or load_settings()['game_dir'])
+            rows = menu_rows.build(game_dir or load_settings()['game_dir'], code)
         except Exception as error:  # noqa: BLE001 - tried again at the next start
             print(f'Mods: no Exit row files: {error}')
             version = MODELS_VERSION - 1
         models.parent.mkdir(parents=True, exist_ok=True)
         ico_horns.write_psarc(str(models), {**foxtail.build(), **guide_slots.build(), **rows})
-        stamp.write_text(f'{version}\n')
+        stamp.write_text(f'{version} {code}\n' if code else f'{version}\n')   # the game reads the number
         return None
     except Exception as error:  # never blocks the game: only the ICO horns and the foxtail stay away
         print(f'Mods: could not build the models: {error}')
@@ -1267,8 +1279,10 @@ def launch(settings, seconds=0, extra_env=None, detached=False, header=()):
         'key_map': key_map_spec(key_map) if isinstance(key_map, dict) else str(key_map),
     })
     ini = read_ini(data / 'tlg.ini')
-    # built once per MODELS_VERSION: the hint pictures (issue #136) and the Exit row (#164) need it too
-    build_mod_models(data, game_dir=settings['game_dir'])
+    env = build_env(settings, extra_env)
+    # built once per MODELS_VERSION and game language: the hint pictures (issue #136) and the Exit
+    # row (#164) need it too
+    build_mod_models(data, game_dir=settings['game_dir'], language=env.get('TLG_LANGUAGE'))
     log = new_log()
     try:   # saves copied aside before every start; never blocks the game
         import savemanager
@@ -1292,7 +1306,7 @@ def launch(settings, seconds=0, extra_env=None, detached=False, header=()):
         if changed:
             out.write(('Debug flags: ' + ' '.join(changed) + '\n').encode('utf-8'))
         out.flush()
-        process = subprocess.Popen(cmd, cwd=str(data), env=build_env(settings, extra_env),
+        process = subprocess.Popen(cmd, cwd=str(data), env=env,
                                    stdin=subprocess.DEVNULL, stdout=out, stderr=subprocess.STDOUT,
                                    **(detach_options() if detached else {}))
     return process, log
