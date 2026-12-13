@@ -193,8 +193,15 @@ def check(markdown):
     if not any(_BULLET.fullmatch(raw) and not _BULLET.fullmatch(raw).group(1) for raw in head.split('\n')):
         problems.append('no change bullets: write one "- **What changed** (#N). Details." line per change')
     for number, raw in enumerate(head.split('\n'), 1):
-        if _BULLET.fullmatch(raw) and _SQUASHED.search(raw):
+        bullet = _BULLET.fullmatch(raw)
+        if not bullet:
+            continue
+        if _SQUASHED.search(raw):
             problems.append(f'line {number}: two changes on one line ("... - **"); start each on its own line')
+        if bullet.group(1):                                # a sub-item ("Small fixes:" lists): free form
+            continue
+        if not _LEAD.match(bullet.group(2).strip()):
+            problems.append(f'line {number}: a change must start with a bold headline: "- **What changed** (#N). Details."')
     return problems
 
 

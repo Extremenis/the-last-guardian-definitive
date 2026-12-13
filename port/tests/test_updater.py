@@ -117,10 +117,17 @@ class Notes(unittest.TestCase):
             release_notes.alerts(note)
 
     def test_check(self):
-        self.assertEqual(release_notes.check(self.REAL), [])
+        # old notes still show (test above), but a new release with a plain line is refused
+        self.assertEqual([p.split(':')[0] for p in release_notes.check(self.REAL)], ['line 4'])
+        self.assertEqual(release_notes.check(self.REAL.replace('- Linux:', '- **Linux:** RAM line.')), [])
         self.assertEqual(len(release_notes.check('Only a sentence.')), 1)
         self.assertEqual(len(release_notes.check('')), 1)
         self.assertTrue(any('one line' in p for p in release_notes.check('- **A**. x - **B**. y')))
+        # every change starts with a bold headline; sub-items under a "Small fixes:" lead are free form
+        plain_line = '- **Fixed A** (#1). Details.\n- Photo mode always freezes the world.\n'
+        self.assertEqual(len([p for p in release_notes.check(plain_line) if 'bold headline' in p]), 1)
+        self.assertEqual(release_notes.check('- **Small fixes:** a long first sentence ' + 'x' * 300 + '.\n'
+                                             '- **Fixed B** (#2, #3). Details.\n  - free form item\n'), [])
 
 
 def make_tree(root, files):
