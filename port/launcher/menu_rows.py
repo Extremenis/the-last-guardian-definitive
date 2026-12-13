@@ -12,8 +12,9 @@ of the start menu needs.
    one picture always differ there, and two loaded objects with the same labels crash Options.
 3. Its shape. The disc's Exit row is cut on the left: its flat shape (one per language) starts 4 to 8
    pixels of its picture after the text does, where the stock rows leave 0 to 3 pixels. The copy
-   names its own shape (SYS_EXITMENU), made from the player's shape of every language and
-   WIDEN_PX picture pixels wider on each side; the picture and its size stay as they are.
+   names its own shape (SYS_EXITMENU), made from the player's shape of the language the game runs
+   in and WIDEN_PX picture pixels wider on each side; the picture and its size stay as they are.
+   The launcher builds it again when the player picks another language (tlg_run.py).
 Nothing of the game is shipped: the bytes come from the player's trico_boot archives at start.
 They go into the models archive (tlg_run.py build_mod_models); gpu/shim/tlg_lua.cpp names them.
   python menu_rows.py <game folder or .zar>"""
@@ -46,7 +47,10 @@ SHAPE_FROM, SHAPE_TO = b'/SYS_EXITGAME', b'/SYS_EXITMENU'   # the shape's names,
 SHAPE_PARTS = ('.bod', '_gbuf_verts.data', '_gbuf_uv1.data', '_gbuf_elems.data')
 LANGUAGE_ARCHIVE = re.compile(r'trico_([a-z]{3})p?\.psarc')
 WIDEN_PX, PICTURE_PX = 8, 1024                             # added per side; the picture's width
-BASE_LANGUAGE = 'ene'                                      # game/assets/...: the fallback copy
+BASE_LANGUAGE = 'ene'                                      # when the game's language has no shape
+# The game's own table (eboot): PS4 language number (TLG_LANGUAGE) -> its language archive code.
+LANGUAGE_CODES = ('jpn', 'enu', 'frf', 'ess', 'ger', 'ita', 'dut', 'ptp', 'rus', 'kor', 'zht', 'zhc',
+                  'fin', 'swe', 'dan', 'nor', 'pol', 'ptb', 'ene', 'tur', 'esl', 'ara', 'frc', 'ena')
 
 
 def row_at(data):
@@ -284,26 +288,46 @@ def read_shapes(game_dir):
     return shapes
 
 
-def shape_files(shapes, base=BASE_LANGUAGE):
-    """{path: bytes}: the wider Exit shape under its own name, per language (game_<language>/...,
-    which the game takes for its language) and once more as the fallback (game/...)."""
+def language_code(engine_id):
+    """The language archive code (trico_<code>.psarc) the game opens for a PS4 language number
+    (TLG_LANGUAGE), as the game's own table lists them; '' for a number outside it."""
+    try:
+        number = int(engine_id)
+    except (TypeError, ValueError):
+        return ''
+    return LANGUAGE_CODES[number] if 0 <= number < len(LANGUAGE_CODES) else ''
+
+
+def shape_language(shapes, language=''):
+    """The language whose shape the row gets: the one the game runs in, else BASE_LANGUAGE (the
+    English the EU disc falls back to), else the first the disc has."""
+    if language in shapes:
+        return language
+    return BASE_LANGUAGE if BASE_LANGUAGE in shapes else sorted(shapes)[0]
+
+
+def shape_files(shapes, language=''):
+    """{path: bytes}: the wider Exit shape under its own name, of the language the game runs in.
+    As on the disc, the game loads the shape from game/... and that file names its buffers under
+    game_<LANGUAGE>/..., a folder the game only opens for the language it runs in. So the shape
+    is made for that one language: the English one shows nothing in Russian (issue #164)."""
+    chosen = shape_language(shapes, language)
+    parts = shapes[chosen]
+    verts, model = widened(parts['_gbuf_verts.data'], parts['.bod'])
+    if model.count(SHAPE_FROM) < 2:
+        raise ValueError('row model without its shape names')
+    made = {'.bod': model.replace(SHAPE_FROM, SHAPE_TO), '_gbuf_verts.data': verts,
+            '_gbuf_uv1.data': parts['_gbuf_uv1.data'], '_gbuf_elems.data': parts['_gbuf_elems.data']}
     files = {}
-    for language, parts in sorted(shapes.items()):
-        verts, model = widened(parts['_gbuf_verts.data'], parts['.bod'])
-        if model.count(SHAPE_FROM) < 2:
-            raise ValueError('row model without its shape names')
-        made = {'.bod': model.replace(SHAPE_FROM, SHAPE_TO), '_gbuf_verts.data': verts,
-                '_gbuf_uv1.data': parts['_gbuf_uv1.data'], '_gbuf_elems.data': parts['_gbuf_elems.data']}
-        for part, data in made.items():
-            files[f'game_{language}/assets/ui/gamemenu/model/sys_exitmenu{part}'] = data
-    fallback = base if base in shapes else sorted(shapes)[0]
-    for part in SHAPE_PARTS:
-        files[ASSET + 'sys_exitmenu' + part] = files[f'game_{fallback}/assets/ui/gamemenu/model/sys_exitmenu{part}']
+    for part, data in made.items():
+        files[f'game_{chosen}/assets/ui/gamemenu/model/sys_exitmenu{part}'] = data
+        files[ASSET + 'sys_exitmenu' + part] = data
     return files
 
 
-def build(game_dir):
-    """{path in the archive: bytes}: the two Exit row layouts and the animated Exit models."""
+def build(game_dir, language=''):
+    """{path in the archive: bytes}: the two Exit row layouts and the animated Exit models, the
+    row's shape for `language` (an archive code, language_code())."""
     files = {EXIT_PATH: exit_layout(read_rows(game_dir)),
              TITLE_PATH: title_layout(read_rows(game_dir, TITLE, ('newgame', 'option')))}
     for name, data in read_models(game_dir).items():
@@ -317,7 +341,7 @@ def build(game_dir):
         if labels(copy) & labels(data):
             raise ValueError('Exit model copy shares part labels with the original')
         files[(MODEL + new_name + '.bod').lower()] = copy
-    files.update(shape_files(read_shapes(game_dir)))
+    files.update(shape_files(read_shapes(game_dir), language))
     return files
 
 
