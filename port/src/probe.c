@@ -2300,7 +2300,15 @@ void runtime_restart(void) {
     const char *command=getenv("TLG_RESTART_COMMAND");
     if (!command || !*command) { fputs("runtime_restart: TLG_RESTART_COMMAND is not set\n",stderr); _exit(1); }
     puts("Runtime: restarting through TLG_RESTART_COMMAND");
-    syscall(SYS_close_range, 3u, ~0u, 0u);
+    /* Mark the descriptors close-on-exec instead of closing them now: the GPU and window threads still
+     * run until exec, and a closed X connection under them crashed the restart after the ending (#149,
+     * XIO error then swapchain timeout, exit code 23). exec closes them all at once. Kernels before 5.11
+     * lack the flag: close them now as before. */
+#ifndef CLOSE_RANGE_CLOEXEC
+#define CLOSE_RANGE_CLOEXEC (1u << 2)
+#endif
+    if (syscall(SYS_close_range, 3u, ~0u, CLOSE_RANGE_CLOEXEC) != 0)
+        syscall(SYS_close_range, 3u, ~0u, 0u);
     execl("/bin/sh", "sh", "-c", command, (char *)NULL);
     perror("runtime_restart: exec");
     _exit(1);
