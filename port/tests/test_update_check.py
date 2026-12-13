@@ -383,6 +383,28 @@ class Window(unittest.TestCase):
         self.assertTrue(window.status.cget('text'))
         window.close()
 
+    def test_documented_format_end_to_end(self):
+        """docs/releasing.md's example, made into a release page the way CI does, in the window."""
+        repo = Path(__file__).resolve().parents[2]
+        doc = (repo / 'docs' / 'releasing.md').read_text(encoding='utf-8')
+        example = doc.split('```markdown\n', 1)[1].split('```', 1)[0]
+        import release_notes
+        self.assertEqual(release_notes.check(example), [])       # the doc's own example passes CI
+        page = (repo / '.github' / 'release-template.md').read_text(encoding='utf-8')
+        page = page.replace('{{CHANGES}}', example).replace('{{REPO}}', 'o/r').replace(
+            '{{TAG}}', 'v0.21.0-release').replace('{{COMMIT}}', 'abc1234')
+        banner = '> [!IMPORTANT]\n> **Read this first.** Text.\n\n<!-- launcher: manual-install -->\n'
+        app, window = self.open_window([self.item('v0.21.0-release', banner + page), self.item(body=page)])
+        text = self.body_text(window)
+        for wanted in ('v0.21.0-release', 'One-click update in the launcher (#162)',
+                       'Boy no longer falls through the floor in the tower (#170)', 'Small fixes:',
+                       'The Sharpening box works on the first click (#150)'):
+            self.assertIn(wanted, text)
+        for unwanted in ('Thanks', 'Shaders are built', 'Download', 'What you need', 'CUSA', '**', 'launcher:'):
+            self.assertNotIn(unwanted, text)
+        self.assertIn('Read this first', window.banner.cget('text'))
+        window.close()
+
     def test_window_survives_odd_notes(self):
         odd = [self.item(body=''), self.item('v0.19.0-release', body='## Only a heading\n\ntext'),
                self.item('v0.18.0-release', body='> [!IMPORTANT]\n> **Big**\n<!-- launcher: manual-install -->'),
