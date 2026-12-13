@@ -274,6 +274,8 @@ DEFAULT_SETTINGS = {
     'debug_flags': {},             # Debug > Flags ticks that differ from DEBUG_FLAGS defaults
     'bench_custom_points': '',     # Debug > Benchmark custom list, kept across launcher restarts (#68)
     'gpu_id': -1,                  # TLG_GPU_ID: index in gpu_list(); -1 = automatic (most video memory)
+    'display_name': '',            # TLG_DISPLAY: the game's monitor (display_list name); '' = the main one
+    'display_index': -1,           # TLG_DISPLAY_INDEX: its place in display_list (two of one model)
     'vram_budget_mb': 7000,
     'native_audio': True,
     # Mouse and keyboard (tlg.ini; the in-game menu's Controls tab changes the mouse ones too).
@@ -830,6 +832,27 @@ def gpu_list():
     return cards
 
 
+def display_list():
+    """The monitors as the game's SDL sees them, in its order (TLG_DISPLAY_INDEX), as dicts with index,
+    main, size, hz and name: out/tlg-pad-tool --displays (tools/pad_tool.c). Empty when the tool is
+    missing or fails."""
+    tool = pad_tool()
+    if not tool:
+        return []
+    try:
+        out = subprocess.run([str(tool), '--displays'], capture_output=True, text=True, timeout=10,
+                             env=pad_tool_env(), **(detach_options() if os.name == 'nt' else {})).stdout
+    except (OSError, subprocess.SubprocessError):
+        return []
+    displays = []
+    for line in out.splitlines():
+        parts = line.split('\t')
+        if len(parts) == 5 and parts[0].startswith('display ') and parts[0][8:].isdigit():
+            displays.append({'index': int(parts[0][8:]), 'main': parts[1] == '1', 'size': parts[2],
+                             'hz': int(parts[3]) if parts[3].isdigit() else 0, 'name': parts[4]})
+    return displays
+
+
 def recomp_window(settings=None, env=None):
     """True when RecompLauncher started --play and its page asks for the full launcher window."""
     if not userdata.external_launcher(env):
@@ -1060,6 +1083,9 @@ def build_env(settings, extra=None):
             env[variable] = value
     if int(settings.get('gpu_id', -1)) >= 0:
         env.setdefault('TLG_GPU_ID', str(int(settings['gpu_id'])))
+    if settings.get('display_name'):
+        env.setdefault('TLG_DISPLAY', str(settings['display_name']))
+        env.setdefault('TLG_DISPLAY_INDEX', str(int(settings.get('display_index', -1))))
     if extra:
         env.update(extra)
     return env
@@ -1069,11 +1095,16 @@ def build_env(settings, extra=None):
 # again. 1 = ICO horns only (no stamp file), 2 = horns and the foxtail toy, 3 = also the empty hint
 # pictures for keyboard button icons (guide_slots.py, issue #136). The in-game menu reads it too
 # (tlg_overlay.cpp models_version).
-MODELS_VERSION = 3
+# 4 = also the pause menu's Exit row layout (menu_rows.py, issue #164), made from the player's disc.
+# 5 = also the Exit row's animated models (same file): without them the row never shows.
+# 6 = those models with their own part labels: the same labels as the originals crash Options.
+# 7 = also the start menu's Exit row layout (same file).
+# 8 = the Exit row's own shape per language, a little wider: the disc's cuts off the first letter.
+MODELS_VERSION = 8
 MOD_MODEL_KEYS = ('mod_horns', 'mod_foxtail')   # the mods that need the models
 
 
-def build_mod_models(data, force=False):
+def build_mod_models(data, force=False, game_dir=None):
     """Mods > ICO horns and Foxtail toy: builds our own models (foxtail.py, horns included) into
     <user>/mods-builtin, where the game mounts them. Only called when the player turns one of them on.
     Returns None or the error text."""
@@ -1089,9 +1120,16 @@ def build_mod_models(data, force=False):
         import foxtail
         import guide_slots
         import ico_horns
+        import menu_rows
+        rows, version = {}, MODELS_VERSION
+        try:   # from the player's own disc; without it the menus have no Exit row (tlg_lua.cpp)
+            rows = menu_rows.build(game_dir or load_settings()['game_dir'])
+        except Exception as error:  # noqa: BLE001 - tried again at the next start
+            print(f'Mods: no Exit row files: {error}')
+            version = MODELS_VERSION - 1
         models.parent.mkdir(parents=True, exist_ok=True)
-        ico_horns.write_psarc(str(models), {**foxtail.build(), **guide_slots.build()})
-        stamp.write_text(f'{MODELS_VERSION}\n')
+        ico_horns.write_psarc(str(models), {**foxtail.build(), **guide_slots.build(), **rows})
+        stamp.write_text(f'{version}\n')
         return None
     except Exception as error:  # never blocks the game: only the ICO horns and the foxtail stay away
         print(f'Mods: could not build the models: {error}')
@@ -1229,7 +1267,8 @@ def launch(settings, seconds=0, extra_env=None, detached=False, header=()):
         'key_map': key_map_spec(key_map) if isinstance(key_map, dict) else str(key_map),
     })
     ini = read_ini(data / 'tlg.ini')
-    build_mod_models(data)   # built once per MODELS_VERSION: the hint pictures (issue #136) need it too
+    # built once per MODELS_VERSION: the hint pictures (issue #136) and the Exit row (#164) need it too
+    build_mod_models(data, game_dir=settings['game_dir'])
     log = new_log()
     try:   # saves copied aside before every start; never blocks the game
         import savemanager

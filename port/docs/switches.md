@@ -33,6 +33,8 @@ The game loader: files, audio, input, system calls, game fixes and crash reports
 | `TLG_FREEZE_REPORT_SECONDS` | seconds, 0 = off (default 10; only with the GPU on) | debug | After that many seconds without a new frame, writes every thread's wait, position and call stack to the log. |
 | `TLG_GAME_NOTES` | value starting with `0` = off (default on) | debug | Turns known-harmless game console errors (unshipped shader cache variants) into one info note per name; 0 writes the game's text unchanged. |
 | `TLG_GPU_ID` | graphics card index; unset or negative = automatic (default -1) | player | Which graphics card the game uses (index in Vulkan's list); set by the launcher when a card is chosen. |
+| `TLG_DISPLAY` | monitor name as SDL gives it; unset = the main display (unset) | player | The monitor the game opens on (launcher: Video > Monitor; `tlg-pad-tool --displays` lists the names). A monitor that is not connected falls back to the main display with a log line. |
+| `TLG_DISPLAY_INDEX` | index in SDL's display list; unset or negative = none (unset) | player | With `TLG_DISPLAY`: picks between two monitors of the same name; used only while the display at that index still has that name. |
 | `TLG_HEIGHT_PULL` | 0 (or any non-number) = off (default on) | debug | #122 fix: scales the boy's and Trico's height pull to the frame time above 30 FPS, so the boy can crouch under the slanted rock. |
 | `TLG_IME_TEXT` | text (default unset) | test | Every text-entry dialog completes at once with this text instead of opening on screen. |
 | `TLG_IMPORT_TRACE` | number n; non-number or <= 0 = 50; empty/unset = off | debug | Logs the first n calls of each system import (name, first four arguments, caller), to see what precedes a crash. |
@@ -152,6 +154,7 @@ Most of these override a tlg.ini key for one launch; the in-game menu and the la
 | `TLG_NULL_GPU` | `1`/`y`/`t` = on, else off (off) | debug | Emulator setting: skip GPU work (null GPU). |
 | `TLG_OBJECT_MOTION` | number, non-zero = on (off) | test | Object motion vectors for the upscaler; env only, stored value ignored. Launcher Debug Flags tab; costs ~10% FPS. |
 | `TLG_PC_DOOR` | `0` = off (default on) | debug | The "PC Settings" row in the game's own Options list (title screen and pause menu) that opens the settings menu; 0 leaves the game's menu code untouched. |
+| `TLG_PAUSE_QUIT` | `0` = off (default on) | debug | The "Exit game" row under Back in the game's pause menu (issue #164; the disc's own picture and question): Yes saves the settings and closes the game; 0 leaves the pause menu untouched. |
 | `TLG_PERF_DIAG` | `1` = on (off) | debug | Reports where GPU waits and drains go. Launcher Advanced logging. |
 | `TLG_PHYS_CORES` | `1` = on (off) | test | Sizes helper threads and spin budgets by physical cores instead of SMT threads. |
 | `TLG_PIPELINE_CACHE` | `1`/`y`/`t` = on, other value = off (on) | debug | Emulator setting: Vulkan pipeline cache. |
@@ -386,5 +389,6 @@ Read by the launcher, build.sh and the packaging and test scripts, not by the ga
 | `TLG_TAIL_CLIMB_FIX` | 1/true/yes/on, any case (default off in code; launcher sets 1) | player | Applies the tail_climb_fix eboot patches (DeformableBridge SolveMove, PR #171) against stutter and sliding on Trico's tail. Debug > Flags, ticked. |
 | `TLG_TEST_NO_GPU` | any non-empty value (default unset) | build | `build.sh --test` skips CMake tests that need a GPU (ctest -LE gpu), for CI. |
 | `TLG_TEXPACK_KIT_URL` | URL or local folder (default github.com/tabnul/ps4-texturepack-generator/releases/download/kit-v1) | test | Where the texture-pack builder downloads its kit from. |
+| `TLG_LAUNCHER_XIM` | 1 / 0; unset = automatic | player | The Tk launcher's X input method (XIM): on to type with an input-method engine (Chinese, Japanese, Korean) in its fields, off for a fast start. Automatic: on only when the desktop has such an engine set up (GNOME input sources, ibus preload engines, fcitx profile; not known: off on Wayland, on on X11). With ibus behind XWayland, XIM held the window back for about a minute (launcher/input_method.py). |
 | `TLG_USER_DIR` | path (default: pointer file, else <port>/user) | player | Data folder for saves, tlg.ini, mods and caches; wins over the pointer file; tests set it. |
 | `TLG_VULKANINFO` | program (default `vulkaninfo`) | debug | vulkaninfo program used for VRAM heaps, the report page and --vulkan-info. |
