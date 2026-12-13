@@ -1240,6 +1240,32 @@ bool GameEdits(std::string& patched, std::string_view name) {
             "{\"option\", \"\", \"OptionMenu_ITEM_PC2\", \"game/objects/ui/gamemenu/model/SYS_EXITGAME\", 960.0, 660.0, \"Center\", 0.0, 0.0, 0.15 }, "
             "{\"option\", \"UseSc2Layout\", \"OptionMenu_ITEM_PC\", \"game/objects/ui/gamemenu/model/SYS_EXITGAME\", \"game/objects/ui/gamemenu/model/SYS_OPTION_ITEM_COPYRIGHT_model_pos\" }, "
             "{\"option\", \"UseSc2Layout\", \"OptionMenu_ITEM_PC3\", \"game/objects/ui/gamemenu/model/SYS_EXITGAME\", \"game/objects/ui/gamemenu/model/SYS_OPTION_ITEM_TREASURE_model_pos\" }, ");
+        // The pause menu's Exit row (src/probe.c, issue #164): the disc's own Exit Game picture placed
+        // like a stock row, by a layout the launcher makes from the player's Back row layout one row
+        // step lower, and its question at the place of the game's other questions (its Yes/No are the
+        // Return to title ask's). The models are the launcher's animated copies (SYS_EXITMENU,
+        // SYS_QS_EXITMENU, launcher/menu_rows.py): the disc's own have no animation graph, and a
+        // row without one never shows.
+        static constexpr std::string_view PauseBack = "\"PauseMenu_RETURN\",";
+        const size_t pause_back = patched.find(PauseBack);
+        const size_t pause_end = pause_back == std::string::npos ? pause_back : patched.find('}', pause_back);
+        if (pause_end != std::string::npos) {
+            patched.insert(pause_end + 1,
+                ", {\"pause\", \"UseSc2Layout\", \"PauseMenu_EXITGAME\", \"game/objects/ui/gamemenu/model/SYS_EXITMENU\", \"game/objects/ui/gamemenu/model/SYS_PAUSE_ITEM_EXITGM_model_pos\" }"
+                ", {\"pause\", \"UseSc2Layout\", \"PauseMenu_EXITGAME_Q\", \"game/objects/ui/gamemenu/model/SYS_QS_EXITMENU\", \"game/objects/ui/gamemenu/model/SYS_common_Q_model_pos\" }");
+        }
+        // The start menu's Exit row (src/probe.c, same issue): the same animated picture, one part
+        // for all three of the menu's lists, placed one row step under Options by a layout the
+        // launcher makes from the player's Options row layout. Without the layout file the part is
+        // not made, and the menu stays the game's own.
+        static constexpr std::string_view TitleOptions = "\"TitleMenu_OPTION\"";
+        const size_t title_options = patched.find(TitleOptions);
+        const size_t title_end = title_options == std::string::npos ? title_options : patched.find('}', title_options);
+        if (title_end != std::string::npos) {
+            patched.insert(title_end + 1,
+                ", {\"title\", \"UseSc2Layout\", \"TitleMenu_EXITGAME\", \"game/objects/ui/gamemenu/model/SYS_EXITMENU\", \"game/objects/ui/gamemenu/model/SYS_EXITGM_model_pos\" }"
+                ", {\"title\", \"UseSc2Layout\", \"TitleMenu_EXITGAME_Q\", \"game/objects/ui/gamemenu/model/SYS_QS_EXITMENU\", \"game/objects/ui/gamemenu/model/SYS_common_Q_model_pos\" }");
+        }
         return true;
     }
     if (name == "data_trico/game/scripts/common/GameSetupTbl.lua") {
@@ -2295,3 +2321,5 @@ void Request(const char* why) {
 } // namespace TlgQuit
 
 extern "C" int tlggpu_quit_requested(void) { return TlgQuit::Requested() ? 1 : 0; }
+// The Quit row of the pause menu (src/probe.c, issue #164): Yes on its ask.
+extern "C" void tlg_pause_quit_request(void) { TlgQuit::Request("pause menu"); }
