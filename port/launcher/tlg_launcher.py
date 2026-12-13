@@ -237,7 +237,40 @@ TEXT = {
     'foxtail_built': 'The foxtail model is built on this PC.',
     'foxtail_failed': 'Could not build the foxtail model: {error}',
     'update_check': 'Check for new releases at start',
-    'update_available': 'New release {tag} is out: click to open the download page',
+    'update_available': 'New release {tag} is out: click to see what is new and install it',
+    'update_how': 'To update, unpack it over this folder: your saves and settings are kept.',
+    'whatsnew_title': "What's new",
+    'whatsnew_loading': 'Getting the release notes from GitHub…',
+    'whatsnew_offline': 'Could not get the release notes (offline or GitHub busy). The download page has them.',
+    'whatsnew_none': 'You have {version}: there is no newer release.',
+    'whatsnew_since': 'You have {version}. New since then ({count} releases, newest first):',
+    'update_install': 'Install {tag}',
+    'update_download_page': 'Download page',
+    'update_keeps': 'Install downloads the new version, checks it, puts it over this folder and starts the '
+                    'launcher again. Your saves and settings are kept.',
+    'update_confirm': 'Install {tag} now?\n\nThe launcher downloads it, checks it and replaces its program '
+                      'files, then starts again. Your saves and settings are kept. The replaced files go to '
+                      'the update/backup folder.',
+    'update_downloading': 'Downloading: {done} of {total} MB…',
+    'update_step_verify': 'Checking the download…',
+    'update_step_extract': 'Unpacking…',
+    'update_step_apply': 'Installing…',
+    'update_done': '{tag} is installed. The launcher starts again…',
+    'update_restart_by_hand': 'The update is installed, but the launcher could not start again ({error}). '
+                              'Please start it yourself.',
+    'update_close_running': 'The update is still downloading. Stop it?',
+    'update_manual': 'This update needs a fresh download, so Install is off: get it from the download page '
+                     'and follow its notes.',
+    'update_err_source':'Install works only in a release download.',
+    'update_err_no_write': 'The launcher may not write to this folder.',
+    'update_err_no_package': 'Release {tag} has no download for this system yet.',
+    'update_err_game_running': 'Close the game first, then install.',
+    'update_err_download': 'The download failed: {error}',
+    'update_err_checksum': 'The download does not match its checksum, so nothing was installed. Try again.',
+    'update_err_package': 'The download is not a valid package ({error}), so nothing was installed.',
+    'update_err_space': 'Not enough free disk space: about {need} is needed.',
+    'update_err_swap': 'Installing failed at {path} ({error}). The old version was put back.',
+    'update_err_cancelled': 'Stopped. Nothing was installed.',
     'old_version': 'Game version {version}: install update 01.03 (the port is made for it)',
     'fps_unsupported': 'eboot.bin is not the 1.03 game code: 60 FPS and Unlocked do not work, the game runs at 30 FPS (see the README)',
     'untested_disc': 'Untested game version ({serial}): it may not work fully. Please share your log if something goes wrong',
@@ -1659,6 +1692,270 @@ class TexpackBuildWindow:
             tlg_run.open_external(self.pack_root() if self.pack_root().is_dir() else tlg_run.USER_DIR)
 
 
+class UpdateWindow:
+    """"What's new" (issue #162): the release notes of every release newer than this one, newest first,
+    and an Install button that puts the newest release over this folder (updater.py) and starts the
+    launcher again. The notes come from GitHub only when this window opens."""
+
+    STEPS = {'download': (0, 700), 'verify': (700, 750), 'extract': (750, 900), 'apply': (900, 1000)}
+
+    def __init__(self, app, fallback_url):
+        import release_notes
+        import updater
+        self.notes, self.updater = release_notes, updater
+        self.app = app
+        self.fallback_url = fallback_url
+        self.current = update_check.own_version(tlg_run.PORT_DIR)
+        self.newest = None
+        self.running = False
+        self.stop_event = threading.Event()
+        self.events = queue.Queue()
+        t = app.t
+
+        top = self.top = tk.Toplevel(app.root)
+        top.title(t('whatsnew_title'))
+        top.configure(background=BG)
+        top.transient(app.root)
+        top.geometry('760x600')
+        top.minsize(520, 360)
+        top.protocol('WM_DELETE_WINDOW', self.close)
+        win = ttk.Frame(top, padding=14)
+        win.pack(fill='both', expand=True)
+        win.columnconfigure(0, weight=1)
+        win.rowconfigure(1, weight=1)
+
+        head = ttk.Frame(win)
+        head.grid(row=0, column=0, columnspan=2, sticky='ew')
+        self.heading = ttk.Label(head, text=t('whatsnew_loading'), wraplength=700, justify='left')
+        self.heading.pack(anchor='w')
+        # The release author's messages (> [!IMPORTANT] blocks, release_notes.alerts): English, as written.
+        self.banner = tk.Label(head, text='', background=PANEL, foreground=ACCENT, font=(SERIF, 11, 'bold'),
+                               wraplength=700, justify='left', anchor='w', padx=12, pady=8,
+                               highlightthickness=1, highlightbackground=ACCENT)
+        body = tk.Text(win, wrap='word', background=FIELD, foreground=TEXT_COLOR, insertbackground=TEXT_COLOR,
+                       relief='flat', borderwidth=0, highlightthickness=1, highlightbackground=LINE,
+                       padx=12, pady=10, font=(SERIF, 10), cursor='arrow', spacing1=1, spacing3=1)
+        scroll = ttk.Scrollbar(win, orient='vertical', command=body.yview)
+        body.configure(yscrollcommand=scroll.set)
+        body.grid(row=1, column=0, sticky='nsew', pady=(8, 0))
+        scroll.grid(row=1, column=1, sticky='ns', pady=(8, 0))
+        self.body = body
+        body.tag_configure('release', font=(SERIF, 15, 'bold'), foreground=ACCENT, spacing1=12, spacing3=2)
+        body.tag_configure('date', foreground=DIM, font=(SERIF, 9))
+        body.tag_configure('h1', font=(SERIF, 13, 'bold'), spacing1=8)
+        body.tag_configure('h2', font=(SERIF, 12, 'bold'), spacing1=8)
+        body.tag_configure('h3', font=(SERIF, 11, 'bold'), spacing1=6)
+        body.tag_configure('bold', font=(SERIF, 10, 'bold'))
+        body.tag_configure('italic', font=(SERIF, 10, 'italic'))
+        body.tag_configure('code', font=('Consolas' if sys.platform == 'win32' else 'monospace', 9),
+                           foreground=ACCENT)
+        body.tag_configure('quote', foreground=MUTED, lmargin1=16, lmargin2=16)
+        body.tag_configure('bullet', foreground=ACCENT)
+        body.tag_configure('rule', foreground=LINE)
+        body.tag_configure('link', foreground=ACCENT, underline=True)
+        body.tag_bind('link', '<Enter>', lambda _: body.configure(cursor='hand2'))
+        body.tag_bind('link', '<Leave>', lambda _: body.configure(cursor='arrow'))
+        self.links = {}
+        body.configure(state='disabled')
+
+        self.progress = ttk.Progressbar(win, mode='determinate', maximum=1000)
+        self.progress.grid(row=2, column=0, columnspan=2, sticky='ew', pady=(10, 0))
+        self.status = ttk.Label(win, text='', wraplength=700, justify='left', foreground=MUTED)
+        self.status.grid(row=3, column=0, columnspan=2, sticky='w', pady=(4, 0))
+        buttons = ttk.Frame(win)
+        buttons.grid(row=4, column=0, columnspan=2, sticky='w', pady=(10, 0))
+        self.install_button = ttk.Button(buttons, text=t('update_install', tag='…'), command=self.install,
+                                         state='disabled')
+        self.install_button.pack(side='left')
+        ttk.Button(buttons, text=t('update_download_page'), command=self.open_page).pack(side='left', padx=(6, 0))
+        self.close_button = ttk.Button(buttons, text=t('close'), command=self.close)
+        self.close_button.pack(side='left', padx=(6, 0))
+
+        threading.Thread(target=self.fetch, daemon=True).start()
+        top.after(100, self.pump)
+
+    def alive(self):
+        try:
+            return bool(self.top.winfo_exists())
+        except tk.TclError:
+            return False
+
+    # -- worker threads -> window --------------------------------------------------------------
+    def fetch(self):
+        try:
+            items = update_check.release_list()
+        except Exception:  # noqa: BLE001
+            items = None
+        self.events.put(('notes', items))
+
+    def work(self, item):
+        def progress(step, done, total):
+            self.events.put(('progress', step, done, total))
+        try:
+            launcher = self.updater.install(item, tlg_run.PORT_DIR, self.current, progress, self.stop_event.is_set)
+            self.events.put(('installed', launcher))
+        except self.updater.UpdateError as error:
+            self.events.put(('failed', error.key, error.fmt))
+        except Exception as error:  # noqa: BLE001
+            self.events.put(('failed', 'update_err_swap', {'path': '?', 'error': error}))
+
+    def pump(self):
+        if not self.alive():
+            return
+        while True:
+            try:
+                event = self.events.get_nowait()
+            except queue.Empty:
+                break
+            try:
+                getattr(self, 'on_' + event[0])(*event[1:])
+            except tk.TclError:
+                return                          # the window is gone
+            except Exception:  # noqa: BLE001 - odd release data must never freeze the window
+                if event[0] == 'notes':
+                    self.heading.configure(text=self.app.t('whatsnew_offline'))
+        try:
+            self.top.after(100, self.pump)
+        except tk.TclError:
+            pass
+
+    # -- window side ---------------------------------------------------------------------------
+    def on_notes(self, items):
+        t = self.app.t
+        if items is None:
+            self.heading.configure(text=t('whatsnew_offline'))
+            return
+        new = update_check.since(self.current, items)
+        if not new:
+            self.heading.configure(text=t('whatsnew_none', version=self.current or '?'))
+            return
+        self.newest = new[0]
+        self.heading.configure(text=t('whatsnew_since', version=self.current, count=len(new)))
+        self.show(new)
+        try:
+            messages = [message for item in new for message in self.notes.alerts(item['body'])]
+        except Exception:  # noqa: BLE001 - no banner rather than no window
+            messages = []
+        if messages:
+            self.banner.configure(text='\n\n'.join(messages))
+            self.banner.pack(anchor='w', fill='x', pady=(8, 0))
+        reason = self.updater.can_install(tlg_run.PORT_DIR)
+        try:
+            manual = any(self.notes.manual_install(item['body']) for item in new)
+        except Exception:  # noqa: BLE001 - unsure: no one-click install
+            manual = True
+        if reason is None and manual:
+            reason = 'update_manual'        # a release on the way needs a fresh download (e.g. 1.0)
+        if reason is None and self.updater.ASSET not in self.newest['assets']:
+            reason = 'update_err_no_package'
+        self.install_button.configure(text=t('update_install', tag=self.newest['tag']))
+        if reason == 'update_manual':     # unpacking over this folder may be wrong for that jump
+            self.status.configure(text=t(reason), foreground=WARN)
+        elif reason:
+            self.status.configure(text=t(reason, tag=self.newest['tag']) + ' ' + t('update_how'))
+        else:
+            self.install_button.configure(state='normal')
+            self.status.configure(text=t('update_keeps'))
+
+    def show(self, releases):
+        body = self.body
+        body.configure(state='normal')
+        for index, item in enumerate(releases):
+            if index:
+                body.insert('end', '\n')
+            body.insert('end', item['tag'], 'release')
+            if item['date']:
+                body.insert('end', '   ' + item['date'], 'date')
+            body.insert('end', '\n')
+            try:
+                lines = self.notes.render(self.notes.changes(item['body']))
+            except Exception:  # noqa: BLE001 - an odd note: show it as it is written
+                lines = [[(text, '', None)] for text in str(item.get('body') or '').splitlines()]
+            for line in lines:
+                for text, style, link in line:
+                    tags = tuple(style.split())
+                    if 'rule' in tags:
+                        text = '─' * 40
+                    if link:
+                        name = f'link{len(self.links)}'
+                        self.links[name] = link
+                        body.tag_bind(name, '<Button-1>', lambda _e, url=link: self.app.open_release_page(url))
+                        tags += (name,)
+                    body.insert('end', text, tags)
+                body.insert('end', '\n')
+        body.configure(state='disabled')
+        body.yview_moveto(0)
+
+    def on_progress(self, step, done, total):
+        t = self.app.t
+        start, end = self.STEPS.get(step, (0, 1000))
+        share = done / total if total else 0
+        self.progress['value'] = start + (end - start) * min(share, 1)
+        self.step = step
+        if step == 'apply':
+            self.close_button.configure(state='disabled')   # the swap is short and must not stop half way
+        if step == 'download':
+            text = t('update_downloading', done=done >> 20, total=(total >> 20) if total else '?')
+        else:
+            text = t('update_step_' + step)
+        self.status.configure(text=text, foreground=MUTED)
+
+    def on_installed(self, launcher):
+        self.running = False
+        self.progress['value'] = 1000
+        self.status.configure(text=self.app.t('update_done', tag=self.newest['tag']), foreground=ACCENT)
+        self.top.after(1500, self.restart, launcher)
+
+    def restart(self, launcher):
+        try:
+            self.updater.restart(launcher)
+        except Exception as error:  # noqa: BLE001 - installed, only the restart failed
+            messagebox.showinfo(self.app.t('whatsnew_title'), self.app.t('update_restart_by_hand', error=error),
+                                parent=self.top)
+        self.app.quit()
+
+    def on_failed(self, key, fmt):
+        self.running = False
+        self.progress['value'] = 0
+        fmt = dict(fmt)
+        fmt.setdefault('tag', self.newest['tag'] if self.newest else '?')
+        self.status.configure(text=self.app.t(key, **fmt), foreground=WARN)
+        self.install_button.configure(state='normal')
+        self.close_button.configure(state='normal')
+        self.updater.cleanup(tlg_run.PORT_DIR)
+
+    def install(self):
+        t = self.app.t
+        if self.running or not self.newest:
+            return
+        if self.app.process is not None or self.updater.game_running(tlg_run.PORT_DIR):
+            self.status.configure(text=t('update_err_game_running'), foreground=WARN)
+            return
+        if not messagebox.askyesno(t('whatsnew_title'), t('update_confirm', tag=self.newest['tag']),
+                                   parent=self.top):
+            return
+        self.app.stop_music()
+        self.app.stop_track()
+        self.running = True
+        self.stop_event.clear()
+        self.install_button.configure(state='disabled')
+        threading.Thread(target=self.work, args=(self.newest,), daemon=True).start()
+
+    def open_page(self):
+        self.app.open_release_page(self.newest['url'] if self.newest else self.fallback_url)
+
+    def close(self):
+        if self.running:
+            if getattr(self, 'step', '') == 'apply':
+                return
+            if not messagebox.askyesno(self.app.t('whatsnew_title'), self.app.t('update_close_running'),
+                                       parent=self.top):
+                return
+            self.stop_event.set()       # the worker stops at its next piece; nothing is half installed
+        self.top.destroy()
+        self.app.update_window = None
+
+
 class Page(ttk.Frame):
     """A launcher page in the main window, standing in for what used to be a pop-up window:
     the window calls the pages make (title, transient, protocol, ...) are accepted and ignored."""
@@ -1876,6 +2173,12 @@ class Launcher:
             result = []
 
             def work():
+                try:
+                    if (tlg_run.PORT_DIR / 'update').is_dir():   # an update that stopped half way
+                        import updater
+                        updater.cleanup(tlg_run.PORT_DIR)
+                except Exception:  # noqa: BLE001
+                    pass
                 try:
                     result.append(update_check.check(tlg_run.PORT_DIR))
                 except Exception:  # noqa: BLE001
@@ -2892,13 +3195,29 @@ class Launcher:
             if not url.startswith(update_check.RELEASES):
                 url = update_check.RELEASES
             c = self.home
-            c.create_text(x, y, anchor='w', fill=ACCENT, font=(SERIF, 10), tags='update',
+            c.create_text(x, y - 16, anchor='w', fill=ACCENT, font=(SERIF, 10), tags='update',
                           text=self.t('update_available', tag=tag))
+            # How to install it (issue #162): the zip has no user/ folder, so unpacking over the
+            # old one keeps saves and settings.
+            c.create_text(x, y, anchor='w', fill=MUTED, font=(SERIF, 9), tags='update',
+                          text=self.t('update_how'))
             c.tag_bind('update', '<Enter>', lambda _: c.configure(cursor='hand2'))
             c.tag_bind('update', '<Leave>', lambda _: c.configure(cursor=''))
-            c.tag_bind('update', '<Button-1>', lambda _: self.open_release_page(url))
+            c.tag_bind('update', '<Button-1>', lambda _: self.open_whats_new(url))
         except Exception as error:  # noqa: BLE001
             print(f'update notice left out: {error!r}', file=sys.stderr)
+
+    def open_whats_new(self, url):
+        """The "What's new" window (notes + Install); the release page when the window cannot open."""
+        try:
+            window = getattr(self, 'update_window', None)
+            if window and window.alive():
+                window.top.lift()
+                return
+            self.update_window = UpdateWindow(self, url)
+        except Exception as error:  # noqa: BLE001
+            print(f'what\'s new window failed: {error!r}', file=sys.stderr)
+            self.open_release_page(url)
 
     @staticmethod
     def open_release_page(url):

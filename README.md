@@ -136,6 +136,10 @@ No game files are included. You need your own copy, dumped from your own PS4.
 3. For audio, copy `libSceNgs2.sprx` from your PS4 firmware into `system_lib/` next to the executable.
 4. Start the launcher, pick the game folder and press **Play**.
 
+**Updating:** click the "new release" line in the launcher and then **Install**, or extract the new release over your current folder. Saves and settings live in `user/`,
+which the download does not contain, so they are kept. A clean install and more details:
+[Updating to a new version](port/packaging/README-player.md#updating-to-a-new-version).
+
 **Stuck at 30 FPS?** 60 FPS and Unlocked need the 1.03 game code in `eboot.bin`. The port checks
 the exact bytes it changes, so any 1.03 dump works (US or EU, PS4 or PS5 dump tool). When the
 check fails, the game safely runs at 30 FPS and the launcher shows a warning next to Play. The
