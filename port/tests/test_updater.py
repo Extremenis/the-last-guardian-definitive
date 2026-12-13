@@ -229,6 +229,59 @@ class Install(unittest.TestCase):
         self.assertEqual((self.port / 'VERSION').read_bytes(), b'v0.1.0-release\n')
         self.assertFalse((self.port / 'out' / 'new.dll').exists())
 
+    @unittest.skipIf(os.name == 'nt', 'Linux/macOS file modes and links')
+    def test_linux_program_flag_and_links_survive(self):
+        """The Linux package: programs stay runnable, library links stay links, after unpack + swap."""
+        path = self.root / 'linux.tar.gz'
+        with tarfile.open(path, 'w:gz') as tf:
+            for name, data, mode in (('Play', b'new launcher', 0o755), ('out/tlg-probe', b'new probe', 0o755),
+                                     ('out/libfoo.so.1', b'lib', 0o644), ('VERSION', b'v0.2.0-release\n', 0o644)):
+                info = tarfile.TarInfo(f'tlg-linux-x86_64/{name}')
+                info.size, info.mode = len(data), mode
+                tf.addfile(info, io.BytesIO(data))
+            link = tarfile.TarInfo('tlg-linux-x86_64/out/libfoo.so')
+            link.type, link.linkname = tarfile.SYMTYPE, 'libfoo.so.1'
+            tf.addfile(link)
+        (self.port / 'out' / 'libfoo.so').write_bytes(b'old plain file')   # a file becomes a link
+        top = updater.extract(path, self.root / 'new')
+        updater.apply(top, self.port, self.root / 'backup')
+        for name in ('Play', 'out/tlg-probe'):
+            self.assertTrue(os.access(self.port / name, os.X_OK), name)
+        self.assertFalse(os.access(self.port / 'VERSION', os.X_OK))
+        lib = self.port / 'out' / 'libfoo.so'
+        self.assertTrue(lib.is_symlink())
+        self.assertEqual(os.readlink(lib), 'libfoo.so.1')
+        self.assertEqual(lib.read_bytes(), b'lib')
+        self.assertEqual((self.root / 'backup' / 'out' / 'libfoo.so').read_bytes(), b'old plain file')
+
+    @unittest.skipIf(os.name == 'nt', 'Linux/macOS file modes')
+    def test_zip_keeps_the_program_flag(self):
+        path = self.root / 'modes.zip'
+        with zipfile.ZipFile(path, 'w') as zf:
+            for name, mode in (('top/run', 0o755), ('top/data', 0o644)):
+                info = zipfile.ZipInfo(name)
+                info.external_attr = (0o100000 | mode) << 16
+                zf.writestr(info, b'x')
+        top = updater.extract(path, self.root / 'z')
+        self.assertTrue(os.access(top / 'run', os.X_OK))
+        self.assertFalse(os.access(top / 'data', os.X_OK))
+
+    @unittest.skipIf(os.name == 'nt', 'Linux restart environment')
+    def test_restart_drops_the_bundled_library_path(self):
+        launched = []
+        fake = lambda args, **options: launched.append(options['env'])  # noqa: E731
+        bundle = {'LD_LIBRARY_PATH': '/tmp/_MEI123', 'LD_LIBRARY_PATH_ORIG': '/usr/local/lib'}
+        with mock.patch.dict(os.environ, bundle), mock.patch('updater.subprocess.Popen', side_effect=fake):
+            updater.restart(self.port / 'Play')
+        with mock.patch.dict(os.environ, {'LD_LIBRARY_PATH': '/tmp/_MEI123'}), \
+                mock.patch('updater.subprocess.Popen', side_effect=fake):
+            os.environ.pop('LD_LIBRARY_PATH_ORIG', None)
+            updater.restart(self.port / 'Play')
+        self.assertEqual(launched[0]['LD_LIBRARY_PATH'], '/usr/local/lib')
+        self.assertNotIn('LD_LIBRARY_PATH_ORIG', launched[0])
+        self.assertNotIn('LD_LIBRARY_PATH', launched[1])
+        self.assertEqual(launched[0]['PYINSTALLER_RESET_ENVIRONMENT'], '1')
+
     def test_download_only_from_this_repository(self):
         with self.assertRaises(updater.UpdateError):
             updater.download('https://example.com/tlg.zip', self.root / 'x.zip')
