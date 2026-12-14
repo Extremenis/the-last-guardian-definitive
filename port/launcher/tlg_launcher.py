@@ -2362,7 +2362,7 @@ class Launcher:
 
         combo.bind('<<ComboboxSelected>>', lambda _: picked())
         ini = tlg_run.read_ini(tlg_run.USER_DIR / 'tlg.ini')
-        for index, key in enumerate(('trico_fur', 'trico_helmet', 'boy_look', 'mod_treasures', 'mod_horns', 'mod_foxtail', 'mod_plays',
+        for index, key in enumerate(('trico_fur', 'trico_helmet', 'boy_look', 'boy_tattoos', 'mod_treasures', 'mod_horns', 'mod_foxtail', 'mod_plays',
                     'mod_throw_up', 'mod_hints', 'leaf_ao', 'mod_mischief', 'trust_meter'), start=1):
             item = next(i for i in backports_table.MENU if i.key == key)
             mod = section(grid, item.name, help_text=item.what)

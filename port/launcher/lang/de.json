@@ -971,7 +971,18 @@
         "8": "Dorfkind H",
         "9": "Dorfkind I",
         "10": "Dorfkind J",
-        "11": "Geisterkind"
+        "11": "Tattoo-Junge"
+      }
+    },
+    "menu:boy_tattoos": {
+      "name": "Tätowierungen",
+      "what": "Die Tätowierungen auf der Haut des Jungen verblassen im Lauf der Geschichte. Keine blendet sie aus, Vollständig zeigt sie so wie am Anfang, Vollständig und leuchtend fügt das Leuchten hinzu, das sie in der Geschichte manchmal haben, Verblasst zeigt sie am dünnsten. Nur seine Haut ändert sich, seine Kleidung bleibt, wie sie ist. Es sind die eigenen Tätowierungen des Spiels, und der Spielstand behält seine eigene Stufe. Bleibt bei neuen Abschnitten und beim Laden eines Spielstands erhalten und wird für den nächsten Start gespeichert.",
+      "choices": {
+        "0": "Wie in der Geschichte (Standard)",
+        "1": "Keine",
+        "2": "Vollständig",
+        "3": "Vollständig und leuchtend",
+        "4": "Verblasst"
       }
     }
   },
@@ -1414,6 +1425,12 @@
     "Village child H": "Dorfkind H",
     "Village child I": "Dorfkind I",
     "Village child J": "Dorfkind J",
-    "Ghost child": "Geisterkind"
+    "Tattoo boy": "Tattoo-Junge",
+    "None": "Keine",
+    "Full": "Vollständig",
+    "Full and glowing": "Vollständig und leuchtend",
+    "Tattoos": "Tätowierungen",
+    "The tattoos on the boy's skin fade as the story goes on. None hides them, Full keeps them as they are at the start, Full and glowing adds the glow they get at times in the story, Faded shows them at their thinnest. Only his skin changes, his clothes stay as they are. These are the game's own tattoos, and your save keeps its own level. Stays on through new stages and loading a save, and is kept for the next start.": "Die Tätowierungen auf der Haut des Jungen verblassen im Lauf der Geschichte. Keine blendet sie aus, Vollständig zeigt sie so wie am Anfang, Vollständig und leuchtend fügt das Leuchten hinzu, das sie in der Geschichte manchmal haben, Verblasst zeigt sie am dünnsten. Nur seine Haut ändert sich, seine Kleidung bleibt, wie sie ist. Es sind die eigenen Tätowierungen des Spiels, und der Spielstand behält seine eigene Stufe. Bleibt bei neuen Abschnitten und beim Laden eines Spielstands erhalten und wird für den nächsten Start gespeichert.",
+    "Faded": "Verblasst"
   }
 }

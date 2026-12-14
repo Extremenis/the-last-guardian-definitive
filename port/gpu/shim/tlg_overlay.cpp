@@ -1954,6 +1954,12 @@ void FunTab() {
             look_labels[i] = TR(TlgFun::BoyLookNames[i]);
         ChoiceRow(TR("Look"), TlgSettings::Get().boy_look, look_labels, look_values, 12,
                   TR(TlgFun::BoyLookHelp), 0);
+        static const char* tattoo_labels[5];
+        static const int tattoo_values[] = {0, 1, 2, 3, 4};
+        for (int i = 0; i < 5; ++i)
+            tattoo_labels[i] = TR(TlgFun::TattooNames[i]);
+        ChoiceRow(TR("Tattoos"), TlgSettings::Get().boy_tattoos, tattoo_labels, tattoo_values, 5,
+                  TR(TlgFun::TattooHelp), 0);
         ImGui::EndTable();
     }
 

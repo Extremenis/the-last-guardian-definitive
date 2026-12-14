@@ -969,7 +969,18 @@
         "8": "Criança da vila H",
         "9": "Criança da vila I",
         "10": "Criança da vila J",
-        "11": "Criança fantasma"
+        "11": "Menino tatuado"
+      }
+    },
+    "menu:boy_tattoos": {
+      "name": "Tatuagens",
+      "what": "As tatuagens na pele do menino desbotam conforme a história avança. Nenhuma as esconde, Completas mostra como no início, Completas e brilhantes adiciona o brilho que elas às vezes têm na história, Desbotadas mostra no ponto mais fraco. Só a pele dele muda, as roupas continuam como estão. São as tatuagens do próprio jogo, e o save mantém o próprio nível. Continua ativo em novas fases e ao carregar um save, e fica salvo para o próximo início.",
+      "choices": {
+        "0": "Como na história (padrão)",
+        "1": "Nenhuma",
+        "2": "Completas",
+        "3": "Completas e brilhantes",
+        "4": "Desbotadas"
       }
     }
   },
@@ -1408,6 +1419,12 @@
     "Village child H": "Criança da vila H",
     "Village child I": "Criança da vila I",
     "Village child J": "Criança da vila J",
-    "Ghost child": "Criança fantasma"
+    "Tattoo boy": "Menino tatuado",
+    "None": "Nenhuma",
+    "Full": "Completas",
+    "Full and glowing": "Completas e brilhantes",
+    "Tattoos": "Tatuagens",
+    "The tattoos on the boy's skin fade as the story goes on. None hides them, Full keeps them as they are at the start, Full and glowing adds the glow they get at times in the story, Faded shows them at their thinnest. Only his skin changes, his clothes stay as they are. These are the game's own tattoos, and your save keeps its own level. Stays on through new stages and loading a save, and is kept for the next start.": "As tatuagens na pele do menino desbotam conforme a história avança. Nenhuma as esconde, Completas mostra como no início, Completas e brilhantes adiciona o brilho que elas às vezes têm na história, Desbotadas mostra no ponto mais fraco. Só a pele dele muda, as roupas continuam como estão. São as tatuagens do próprio jogo, e o save mantém o próprio nível. Continua ativo em novas fases e ao carregar um save, e fica salvo para o próximo início.",
+    "Faded": "Desbotadas"
   }
 }

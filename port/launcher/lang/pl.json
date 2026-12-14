@@ -977,7 +977,18 @@
         "8": "Dziecko z wioski H",
         "9": "Dziecko z wioski I",
         "10": "Dziecko z wioski J",
-        "11": "Dziecko-duch"
+        "11": "Wytatuowany chłopiec"
+      }
+    },
+    "menu:boy_tattoos": {
+      "name": "Tatuaże",
+      "what": "Tatuaże na skórze chłopca bledną wraz z postępem historii. Brak je ukrywa, Pełne pokazuje je takie jak na początku, Pełne i świecące dodaje blask, który czasem mają w historii, Wyblakłe pokazuje je najcieńsze. Zmienia się tylko jego skóra, ubranie zostaje bez zmian. To własne tatuaże gry, a zapis gry zachowuje swój własny poziom. Zostaje w nowych etapach i po wczytaniu zapisu oraz jest zapamiętywany na następne uruchomienie.",
+      "choices": {
+        "0": "Jak w fabule (domyślnie)",
+        "1": "Brak",
+        "2": "Pełne",
+        "3": "Pełne i świecące",
+        "4": "Wyblakłe"
       }
     }
   },
@@ -1426,6 +1437,12 @@
     "Village child H": "Dziecko z wioski H",
     "Village child I": "Dziecko z wioski I",
     "Village child J": "Dziecko z wioski J",
-    "Ghost child": "Dziecko-duch"
+    "Tattoo boy": "Wytatuowany chłopiec",
+    "None": "Brak",
+    "Full": "Pełne",
+    "Full and glowing": "Pełne i świecące",
+    "Tattoos": "Tatuaże",
+    "The tattoos on the boy's skin fade as the story goes on. None hides them, Full keeps them as they are at the start, Full and glowing adds the glow they get at times in the story, Faded shows them at their thinnest. Only his skin changes, his clothes stay as they are. These are the game's own tattoos, and your save keeps its own level. Stays on through new stages and loading a save, and is kept for the next start.": "Tatuaże na skórze chłopca bledną wraz z postępem historii. Brak je ukrywa, Pełne pokazuje je takie jak na początku, Pełne i świecące dodaje blask, który czasem mają w historii, Wyblakłe pokazuje je najcieńsze. Zmienia się tylko jego skóra, ubranie zostaje bez zmian. To własne tatuaże gry, a zapis gry zachowuje swój własny poziom. Zostaje w nowych etapach i po wczytaniu zapisu oraz jest zapamiętywany na następne uruchomienie.",
+    "Faded": "Wyblakłe"
   }
 }
