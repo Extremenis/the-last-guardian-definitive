@@ -51,6 +51,8 @@ small script draws the shape, the colour and the hair tuft from scratch. Not a s
 from the game disc, and there's no model file to pass around. If you never tick it, nothing is
 built.
 
+The horns curve up and back like Ico's, pale at the root with a dark tip.
+
 ## The foxtail toy
 
 Only in this port. In Japan, foxtail grass is called nekojarashi (猫じゃらし), "cat teaser": kids
