@@ -961,6 +961,24 @@
         "1": "Her zaman",
         "2": "Yalnızca duraklatma menüsünde"
       }
+    },
+    "menu:boy_look": {
+      "name": "Çocuğun görünümü",
+      "what": "Çocuk, ara sahnelerdeki köy çocuklarından birinin görünümünü alır. Bunlar oyunun kendi modelleridir. ICO boynuzları üstüne takılabilir. Hazinelerdeki kıyafetler yalnızca çocuğun kendi görünümünü değiştirir. Yeni bölümlerde ve kayıt yüklerken açık kalır, bir sonraki başlatma için de saklanır.",
+      "choices": {
+        "0": "Çocuk (varsayılan)",
+        "1": "Köy çocuğu A",
+        "2": "Köy çocuğu B",
+        "3": "Köy çocuğu C",
+        "4": "Köy çocuğu D",
+        "5": "Köy çocuğu E",
+        "6": "Köy çocuğu F",
+        "7": "Köy çocuğu G",
+        "8": "Köy çocuğu H",
+        "9": "Köy çocuğu I",
+        "10": "Köy çocuğu J",
+        "11": "Hayalet çocuk"
+      }
     }
   },
   "menu": {
@@ -1393,6 +1411,21 @@
     "Change": "Değiştir",
     "Tab": "Sekme",
     "Move bar in the game (F12)": "Oyun içi hareket çubuğu (F12)",
-    "Shows Trico's moves as a bar at the bottom of the screen while you play, after this menu is closed. Click a move to ask Trico for it.": "Bu menü kapandıktan sonra oynarken Trico'nun hareketlerini ekranın altında bir çubuk olarak gösterir. Trico'dan istemek için bir harekete tıkla."
+    "Shows Trico's moves as a bar at the bottom of the screen while you play, after this menu is closed. Click a move to ask Trico for it.": "Bu menü kapandıktan sonra oynarken Trico'nun hareketlerini ekranın altında bir çubuk olarak gösterir. Trico'dan istemek için bir harekete tıkla.",
+    "Boy's look": "Çocuğun görünümü",
+    "Look": "Görünüm",
+    "The boy takes the look of one of the village children from the cutscenes. They are the game's own models. ICO horns can be worn on top. The outfits from the treasures change only the boy's own look. Stays on through new stages and loading a save, and is kept for the next start. Best tried in the in-game menu (Insert, Extras tab): there you see the change at once.": "Çocuk, ara sahnelerdeki köy çocuklarından birinin görünümünü alır. Bunlar oyunun kendi modelleridir. ICO boynuzları üstüne takılabilir. Hazinelerdeki kıyafetler yalnızca çocuğun kendi görünümünü değiştirir. Yeni bölümlerde ve kayıt yüklerken açık kalır, bir sonraki başlatma için de saklanır. En iyisi oyun içi menüde denemek (Insert, Ekstralar sekmesi): değişikliği orada hemen görürsün.",
+    "The boy (default)": "Çocuk (varsayılan)",
+    "Village child A": "Köy çocuğu A",
+    "Village child B": "Köy çocuğu B",
+    "Village child C": "Köy çocuğu C",
+    "Village child D": "Köy çocuğu D",
+    "Village child E": "Köy çocuğu E",
+    "Village child F": "Köy çocuğu F",
+    "Village child G": "Köy çocuğu G",
+    "Village child H": "Köy çocuğu H",
+    "Village child I": "Köy çocuğu I",
+    "Village child J": "Köy çocuğu J",
+    "Ghost child": "Hayalet çocuk"
   }
 }

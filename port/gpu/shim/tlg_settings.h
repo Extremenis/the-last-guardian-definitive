@@ -226,6 +226,9 @@ struct Values {
     /// Mods > All treasures (tlg.ini mod_treasures, env TLG_MOD_TREASURES wins): owns every treasure
     /// and opens the Treasures menu. Written to the save: turning it off takes nothing back.
     std::atomic<bool> mod_treasures{false};
+    /// Boy's look (tlg.ini boy_look, env TLG_BOY_LOOK wins; tlg_lua.cpp BoyLook): 0 = the boy,
+    /// 1..11 = one of the village children (the game's own models, built on the boy's skeleton).
+    std::atomic<int> boy_look{0};
     /// Mods > ICO horns (tlg.ini mod_horns, env TLG_MOD_HORNS wins): the boy wears ICO-style horns
     /// (own models, tlg_lua.cpp Horns).
     std::atomic<bool> mod_horns{false};

@@ -961,6 +961,24 @@
         "1": "Sempre",
         "2": "Solo nel menu di pausa"
       }
+    },
+    "menu:boy_look": {
+      "name": "Aspetto del ragazzo",
+      "what": "Il ragazzo prende l'aspetto di uno dei bambini del villaggio dei filmati. Sono i modelli del gioco stesso. Le corna di ICO si possono indossare sopra. I costumi dei tesori cambiano solo l'aspetto del ragazzo stesso. Resta attivo nelle nuove aree e al caricamento di un salvataggio, e viene mantenuto per il prossimo avvio.",
+      "choices": {
+        "0": "Il ragazzo (predefinito)",
+        "1": "Bambino del villaggio A",
+        "2": "Bambino del villaggio B",
+        "3": "Bambino del villaggio C",
+        "4": "Bambino del villaggio D",
+        "5": "Bambino del villaggio E",
+        "6": "Bambino del villaggio F",
+        "7": "Bambino del villaggio G",
+        "8": "Bambino del villaggio H",
+        "9": "Bambino del villaggio I",
+        "10": "Bambino del villaggio J",
+        "11": "Bambino fantasma"
+      }
     }
   },
   "menu": {
@@ -1393,6 +1411,21 @@
     "Change": "Modifica",
     "Tab": "Scheda",
     "Move bar in the game (F12)": "Barra delle mosse in gioco (F12)",
-    "Shows Trico's moves as a bar at the bottom of the screen while you play, after this menu is closed. Click a move to ask Trico for it.": "Mostra le mosse di Trico come barra in basso sullo schermo mentre giochi, dopo aver chiuso questo menu. Fai clic su una mossa per chiederla a Trico."
+    "Shows Trico's moves as a bar at the bottom of the screen while you play, after this menu is closed. Click a move to ask Trico for it.": "Mostra le mosse di Trico come barra in basso sullo schermo mentre giochi, dopo aver chiuso questo menu. Fai clic su una mossa per chiederla a Trico.",
+    "Boy's look": "Aspetto del ragazzo",
+    "Look": "Aspetto",
+    "The boy takes the look of one of the village children from the cutscenes. They are the game's own models. ICO horns can be worn on top. The outfits from the treasures change only the boy's own look. Stays on through new stages and loading a save, and is kept for the next start. Best tried in the in-game menu (Insert, Extras tab): there you see the change at once.": "Il ragazzo prende l'aspetto di uno dei bambini del villaggio dei filmati. Sono i modelli del gioco stesso. Le corna di ICO si possono indossare sopra. I costumi dei tesori cambiano solo l'aspetto del ragazzo stesso. Resta attivo nelle nuove aree e al caricamento di un salvataggio, e viene mantenuto per il prossimo avvio. Meglio provarlo nel menu di gioco (Ins, scheda Extra): lì vedi subito la differenza.",
+    "The boy (default)": "Il ragazzo (predefinito)",
+    "Village child A": "Bambino del villaggio A",
+    "Village child B": "Bambino del villaggio B",
+    "Village child C": "Bambino del villaggio C",
+    "Village child D": "Bambino del villaggio D",
+    "Village child E": "Bambino del villaggio E",
+    "Village child F": "Bambino del villaggio F",
+    "Village child G": "Bambino del villaggio G",
+    "Village child H": "Bambino del villaggio H",
+    "Village child I": "Bambino del villaggio I",
+    "Village child J": "Bambino del villaggio J",
+    "Ghost child": "Bambino fantasma"
   }
 }

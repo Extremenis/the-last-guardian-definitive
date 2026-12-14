@@ -862,7 +862,7 @@ def open_tip(parent, text, wraplength, place, tip):
     win.deiconify()
 
 
-def add_tooltip(widget, text):
+def add_tooltip(widget, text, click=False):
     """Shows text in a small window next to the pointer while it is over the widget."""
     tip = []
 
@@ -888,14 +888,19 @@ def add_tooltip(widget, text):
     widget.bind('<Enter>', show, add='+')
     widget.bind('<Leave>', hide, add='+')
     widget.bind('<Destroy>', hide, add='+')
+    if click:
+        # A tap on a touch screen: the pointer does not hover, so a tap opens or closes the text.
+        widget.bind('<Button-1>', lambda event: hide() if tip else show(event), add='+')
 
 
 def help_mark(parent, text, *also):
-    """A small "?" that shows the help text while the pointer is over it (or over also)."""
+    """A small "?" that shows the help text while the pointer is over it (or over also);
+    a click or tap on the "?" opens or closes it too."""
     mark = tk.Label(parent, text='?', foreground=ACCENT, background=PANEL, cursor='question_arrow',
                     font=('TkDefaultFont', 8, 'bold'), padx=5, pady=0, relief='flat',
                     highlightthickness=1, highlightbackground=LINE)
-    for widget in (mark, *also):
+    add_tooltip(mark, text, click=True)
+    for widget in also:
         add_tooltip(widget, text)
     return mark
 
@@ -2328,8 +2333,8 @@ class Launcher:
             row=4, column=0, sticky='w')
 
     def build_drool(self, parent):
-        """Built-in mods on the Extras page: Trico's drool, with its story in plain sight: the developers built it
-        and switched it off just before release (tlg.ini trico_drool; the game reads it live, also from
+        """Built-in mods on the Extras page: Trico's drool (its story sits behind the "?": the developers built it
+        and switched it off just before release) (tlg.ini trico_drool; the game reads it live, also from
         the in-game Extras tab)."""
         drool = next(item for item in backports_table.MENU if item.key == 'trico_drool')
         # Two columns of equal width (#103); the texts wrap to the column (see rewrap below).
@@ -2342,7 +2347,7 @@ class Launcher:
             box.grid(row=index // 2, column=index % 2, sticky='nsew', pady=(0, 8),
                      padx=(0, 8) if index % 2 == 0 else (8, 0))
 
-        box = section(grid, drool.name)
+        box = section(grid, drool.name, help_text=drool.what)   # texts behind a "?" (user 2026-12-14)
         place(box, 0)
         values = [choice[0] for choice in drool.choices]
         combo = ttk.Combobox(box, values=[choice[1] for choice in drool.choices], state='readonly', width=28)
@@ -2356,13 +2361,11 @@ class Launcher:
             self.ini_stamp = self.ini_files_stamp()  # our own write: nothing to reload
 
         combo.bind('<<ComboboxSelected>>', lambda _: picked())
-        texts.append(ttk.Label(box, text=drool.what, foreground=DIM, wraplength=420, justify='left'))
-        texts[-1].grid(row=1, column=0, columnspan=2, sticky='w', pady=(6, 0))
         ini = tlg_run.read_ini(tlg_run.USER_DIR / 'tlg.ini')
-        for index, key in enumerate(('trico_fur', 'trico_helmet', 'mod_treasures', 'mod_horns', 'mod_foxtail', 'mod_plays',
+        for index, key in enumerate(('trico_fur', 'trico_helmet', 'boy_look', 'mod_treasures', 'mod_horns', 'mod_foxtail', 'mod_plays',
                     'mod_throw_up', 'mod_hints', 'leaf_ao', 'mod_mischief', 'trust_meter'), start=1):
             item = next(i for i in backports_table.MENU if i.key == key)
-            mod = section(grid, item.name)
+            mod = section(grid, item.name, help_text=item.what)
             mod.columnconfigure(1, weight=1)   # spare width goes right of the control
             place(mod, index)
             def write(value, k=key):
@@ -2407,8 +2410,6 @@ class Launcher:
                         n.grid(row=2, column=0, sticky='w', pady=(4, 0))
 
                 ttk.Checkbutton(mod, text=item.name, variable=var, command=ticked).grid(row=0, column=0, sticky='w')
-            texts.append(ttk.Label(mod, text=item.what, foreground=DIM, wraplength=420, justify='left'))
-            texts[-1].grid(row=1, column=0, columnspan=2, sticky='w', pady=(6, 0))
 
         # Wrap to the column, measured from the visible area (not from the boxes: those never
         # shrink below their own text). Below the floor the page scrolls sideways instead.

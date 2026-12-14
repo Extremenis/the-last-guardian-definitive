@@ -955,6 +955,24 @@
         "1": "一直显示",
         "2": "仅在暂停菜单中"
       }
+    },
+    "menu:boy_look": {
+      "name": "男孩的外观",
+      "what": "男孩变成过场动画中一个村里孩子的样子。这些是游戏自带的模型。可以在上面戴上 ICO 的角。宝物中的服装只会改变男孩自己的外观。在新关卡和读取存档后保持不变,并保留到下次启动。",
+      "choices": {
+        "0": "男孩(默认)",
+        "1": "村里的孩子 A",
+        "2": "村里的孩子 B",
+        "3": "村里的孩子 C",
+        "4": "村里的孩子 D",
+        "5": "村里的孩子 E",
+        "6": "村里的孩子 F",
+        "7": "村里的孩子 G",
+        "8": "村里的孩子 H",
+        "9": "村里的孩子 I",
+        "10": "村里的孩子 J",
+        "11": "幽灵孩子"
+      }
     }
   },
   "menu": {
@@ -1381,6 +1399,21 @@
     "Change": "更改",
     "Tab": "标签页",
     "Move bar in the game (F12)": "游戏内动作栏 (F12)",
-    "Shows Trico's moves as a bar at the bottom of the screen while you play, after this menu is closed. Click a move to ask Trico for it.": "关闭此菜单后，在游戏时于屏幕底部以动作栏显示 Trico 的动作。点击一个动作即可让 Trico 去做。"
+    "Shows Trico's moves as a bar at the bottom of the screen while you play, after this menu is closed. Click a move to ask Trico for it.": "关闭此菜单后，在游戏时于屏幕底部以动作栏显示 Trico 的动作。点击一个动作即可让 Trico 去做。",
+    "Boy's look": "男孩的外观",
+    "Look": "外观",
+    "The boy takes the look of one of the village children from the cutscenes. They are the game's own models. ICO horns can be worn on top. The outfits from the treasures change only the boy's own look. Stays on through new stages and loading a save, and is kept for the next start. Best tried in the in-game menu (Insert, Extras tab): there you see the change at once.": "男孩变成过场动画中一个村里孩子的样子。这些是游戏自带的模型。可以在上面戴上 ICO 的角。宝物中的服装只会改变男孩自己的外观。在新关卡和读取存档后保持不变,并保留到下次启动。 最好在游戏内菜单中尝试（Insert，额外内容标签页）：在那里可以立即看到变化。",
+    "The boy (default)": "男孩(默认)",
+    "Village child A": "村里的孩子 A",
+    "Village child B": "村里的孩子 B",
+    "Village child C": "村里的孩子 C",
+    "Village child D": "村里的孩子 D",
+    "Village child E": "村里的孩子 E",
+    "Village child F": "村里的孩子 F",
+    "Village child G": "村里的孩子 G",
+    "Village child H": "村里的孩子 H",
+    "Village child I": "村里的孩子 I",
+    "Village child J": "村里的孩子 J",
+    "Ghost child": "幽灵孩子"
   }
 }
