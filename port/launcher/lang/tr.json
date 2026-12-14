@@ -977,7 +977,18 @@
         "8": "Köy çocuğu H",
         "9": "Köy çocuğu I",
         "10": "Köy çocuğu J",
-        "11": "Hayalet çocuk"
+        "11": "Dövmeli çocuk"
+      }
+    },
+    "menu:boy_tattoos": {
+      "name": "Dövmeler",
+      "what": "Çocuğun tenindeki dövmeler hikâye ilerledikçe solar. Yok onları gizler, Tam onları başlangıçtaki gibi gösterir, Tam ve parlayan hikâyede zaman zaman görülen parıltıyı ekler, Solmuş onları en ince hâlleriyle gösterir. Yalnızca teni değişir, kıyafetleri olduğu gibi kalır. Bunlar oyunun kendi dövmeleridir ve kayıt dosyası kendi seviyesini korur. Yeni bölümlerde ve kayıt yüklerken açık kalır, bir sonraki başlatma için de saklanır.",
+      "choices": {
+        "0": "Hikâyedeki gibi (varsayılan)",
+        "1": "Yok",
+        "2": "Tam",
+        "3": "Tam ve parlayan",
+        "4": "Solmuş"
       }
     }
   },
@@ -1426,6 +1437,12 @@
     "Village child H": "Köy çocuğu H",
     "Village child I": "Köy çocuğu I",
     "Village child J": "Köy çocuğu J",
-    "Ghost child": "Hayalet çocuk"
+    "Tattoo boy": "Dövmeli çocuk",
+    "None": "Yok",
+    "Full": "Tam",
+    "Full and glowing": "Tam ve parlayan",
+    "Tattoos": "Dövmeler",
+    "The tattoos on the boy's skin fade as the story goes on. None hides them, Full keeps them as they are at the start, Full and glowing adds the glow they get at times in the story, Faded shows them at their thinnest. Only his skin changes, his clothes stay as they are. These are the game's own tattoos, and your save keeps its own level. Stays on through new stages and loading a save, and is kept for the next start.": "Çocuğun tenindeki dövmeler hikâye ilerledikçe solar. Yok onları gizler, Tam onları başlangıçtaki gibi gösterir, Tam ve parlayan hikâyede zaman zaman görülen parıltıyı ekler, Solmuş onları en ince hâlleriyle gösterir. Yalnızca teni değişir, kıyafetleri olduğu gibi kalır. Bunlar oyunun kendi dövmeleridir ve kayıt dosyası kendi seviyesini korur. Yeni bölümlerde ve kayıt yüklerken açık kalır, bir sonraki başlatma için de saklanır.",
+    "Faded": "Solmuş"
   }
 }

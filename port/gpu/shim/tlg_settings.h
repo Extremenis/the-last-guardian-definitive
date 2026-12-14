@@ -229,6 +229,10 @@ struct Values {
     /// Boy's look (tlg.ini boy_look, env TLG_BOY_LOOK wins; tlg_lua.cpp BoyLook): 0 = the boy,
     /// 1..11 = one of the village children (the game's own models, built on the boy's skeleton).
     std::atomic<int> boy_look{0};
+    /// Tattoos (tlg.ini boy_tattoos, env TLG_BOY_TATTOOS wins; tlg_lua.cpp Tattoos): 0 = as in the
+    /// story, 1 none, 2 full, 3 full and glowing, 4 faded. The game's own tattoo level and glow, on the boy's
+    /// skin material only; the save keeps its own level.
+    std::atomic<int> boy_tattoos{0};
     /// Mods > ICO horns (tlg.ini mod_horns, env TLG_MOD_HORNS wins): the boy wears ICO-style horns
     /// (own models, tlg_lua.cpp Horns).
     std::atomic<bool> mod_horns{false};

@@ -977,7 +977,18 @@
         "8": "Dorpskind H",
         "9": "Dorpskind I",
         "10": "Dorpskind J",
-        "11": "Spookkind"
+        "11": "Tattoojongen"
+      }
+    },
+    "menu:boy_tattoos": {
+      "name": "Tatoeages",
+      "what": "De tatoeages op de huid van de jongen vervagen naarmate het verhaal vordert. Geen verbergt ze, Volledig toont ze zoals aan het begin, Volledig en gloeiend voegt de gloed toe die ze soms in het verhaal krijgen, Vervaagd toont ze op hun dunst. Alleen zijn huid verandert, zijn kleren blijven zoals ze zijn. Het zijn de eigen tatoeages van het spel, en je save houdt zijn eigen niveau. Blijft aan bij nieuwe gebieden en bij het laden van een save, en wordt bewaard voor de volgende start.",
+      "choices": {
+        "0": "Zoals in het verhaal (standaard)",
+        "1": "Geen",
+        "2": "Volledig",
+        "3": "Volledig en gloeiend",
+        "4": "Vervaagd"
       }
     }
   },
@@ -1426,6 +1437,12 @@
     "Village child H": "Dorpskind H",
     "Village child I": "Dorpskind I",
     "Village child J": "Dorpskind J",
-    "Ghost child": "Spookkind"
+    "Tattoo boy": "Tattoojongen",
+    "None": "Geen",
+    "Full": "Volledig",
+    "Full and glowing": "Volledig en gloeiend",
+    "Tattoos": "Tatoeages",
+    "The tattoos on the boy's skin fade as the story goes on. None hides them, Full keeps them as they are at the start, Full and glowing adds the glow they get at times in the story, Faded shows them at their thinnest. Only his skin changes, his clothes stay as they are. These are the game's own tattoos, and your save keeps its own level. Stays on through new stages and loading a save, and is kept for the next start.": "De tatoeages op de huid van de jongen vervagen naarmate het verhaal vordert. Geen verbergt ze, Volledig toont ze zoals aan het begin, Volledig en gloeiend voegt de gloed toe die ze soms in het verhaal krijgen, Vervaagd toont ze op hun dunst. Alleen zijn huid verandert, zijn kleren blijven zoals ze zijn. Het zijn de eigen tatoeages van het spel, en je save houdt zijn eigen niveau. Blijft aan bij nieuwe gebieden en bij het laden van een save, en wordt bewaard voor de volgende start.",
+    "Faded": "Vervaagd"
   }
 }

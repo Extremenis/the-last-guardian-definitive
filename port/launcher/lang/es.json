@@ -971,7 +971,18 @@
         "8": "Niño del pueblo H",
         "9": "Niño del pueblo I",
         "10": "Niño del pueblo J",
-        "11": "Niño fantasma"
+        "11": "Niño tatuado"
+      }
+    },
+    "menu:boy_tattoos": {
+      "name": "Tatuajes",
+      "what": "Los tatuajes de la piel del niño se desvanecen a medida que avanza la historia. Ninguno los oculta, Completos los muestra como al principio, Completos y brillantes añade el brillo que tienen a veces en la historia, Desvanecidos los muestra en su forma más tenue. Solo cambia su piel, su ropa se queda como está. Son los tatuajes propios del juego, y la partida guardada conserva su propio nivel. Se mantiene en nuevas fases y al cargar una partida, y se guarda para el próximo inicio.",
+      "choices": {
+        "0": "Como en la historia (predeterminado)",
+        "1": "Ninguno",
+        "2": "Completos",
+        "3": "Completos y brillantes",
+        "4": "Desvanecidos"
       }
     }
   },
@@ -1414,6 +1425,12 @@
     "Village child H": "Niño del pueblo H",
     "Village child I": "Niño del pueblo I",
     "Village child J": "Niño del pueblo J",
-    "Ghost child": "Niño fantasma"
+    "Tattoo boy": "Niño tatuado",
+    "None": "Ninguno",
+    "Full": "Completos",
+    "Full and glowing": "Completos y brillantes",
+    "Tattoos": "Tatuajes",
+    "The tattoos on the boy's skin fade as the story goes on. None hides them, Full keeps them as they are at the start, Full and glowing adds the glow they get at times in the story, Faded shows them at their thinnest. Only his skin changes, his clothes stay as they are. These are the game's own tattoos, and your save keeps its own level. Stays on through new stages and loading a save, and is kept for the next start.": "Los tatuajes de la piel del niño se desvanecen a medida que avanza la historia. Ninguno los oculta, Completos los muestra como al principio, Completos y brillantes añade el brillo que tienen a veces en la historia, Desvanecidos los muestra en su forma más tenue. Solo cambia su piel, su ropa se queda como está. Son los tatuajes propios del juego, y la partida guardada conserva su propio nivel. Se mantiene en nuevas fases y al cargar una partida, y se guarda para el próximo inicio.",
+    "Faded": "Desvanecidos"
   }
 }

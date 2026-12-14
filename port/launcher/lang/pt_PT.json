@@ -977,7 +977,18 @@
         "8": "Criança da aldeia H",
         "9": "Criança da aldeia I",
         "10": "Criança da aldeia J",
-        "11": "Criança fantasma"
+        "11": "Rapaz tatuado"
+      }
+    },
+    "menu:boy_tattoos": {
+      "name": "Tatuagens",
+      "what": "As tatuagens na pele do rapaz desvanecem à medida que a história avança. Nenhuma esconde-as, Completas mostra-as como no início, Completas e brilhantes acrescenta o brilho que por vezes têm na história, Desbotadas mostra-as no ponto mais ténue. Só a pele dele muda, a roupa fica como está. São as tatuagens do próprio jogo, e o jogo guardado mantém o seu próprio nível. Mantém-se em novas fases e ao carregar um jogo guardado, e fica guardado para o próximo arranque.",
+      "choices": {
+        "0": "Como na história (predefinição)",
+        "1": "Nenhuma",
+        "2": "Completas",
+        "3": "Completas e brilhantes",
+        "4": "Desbotadas"
       }
     }
   },
@@ -1426,6 +1437,12 @@
     "Village child H": "Criança da aldeia H",
     "Village child I": "Criança da aldeia I",
     "Village child J": "Criança da aldeia J",
-    "Ghost child": "Criança fantasma"
+    "Tattoo boy": "Rapaz tatuado",
+    "None": "Nenhuma",
+    "Full": "Completas",
+    "Full and glowing": "Completas e brilhantes",
+    "Tattoos": "Tatuagens",
+    "The tattoos on the boy's skin fade as the story goes on. None hides them, Full keeps them as they are at the start, Full and glowing adds the glow they get at times in the story, Faded shows them at their thinnest. Only his skin changes, his clothes stay as they are. These are the game's own tattoos, and your save keeps its own level. Stays on through new stages and loading a save, and is kept for the next start.": "As tatuagens na pele do rapaz desvanecem à medida que a história avança. Nenhuma esconde-as, Completas mostra-as como no início, Completas e brilhantes acrescenta o brilho que por vezes têm na história, Desbotadas mostra-as no ponto mais ténue. Só a pele dele muda, a roupa fica como está. São as tatuagens do próprio jogo, e o jogo guardado mantém o seu próprio nível. Mantém-se em novas fases e ao carregar um jogo guardado, e fica guardado para o próximo arranque.",
+    "Faded": "Desbotadas"
   }
 }

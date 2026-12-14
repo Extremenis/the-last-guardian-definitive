@@ -977,7 +977,18 @@
         "8": "마을 아이 H",
         "9": "마을 아이 I",
         "10": "마을 아이 J",
-        "11": "유령 아이"
+        "11": "문신 소년"
+      }
+    },
+    "menu:boy_tattoos": {
+      "name": "문신",
+      "what": "소년의 피부에 있는 문신은 이야기가 진행될수록 옅어집니다. 없음은 문신을 숨기고, 전신은 처음 모습 그대로 보여 주며, 전신 + 빛남은 이야기 속에서 가끔 나타나는 빛을 더하고, 옅음은 가장 옅은 모습으로 보여 줍니다. 피부만 바뀌고 옷은 그대로입니다. 게임 본래의 문신이며, 세이브 데이터의 단계는 그대로 유지됩니다. 새 스테이지와 세이브 불러오기 후에도 유지되며 다음 실행 때도 저장됩니다.",
+      "choices": {
+        "0": "스토리대로 (기본값)",
+        "1": "없음",
+        "2": "전신",
+        "3": "전신 + 빛남",
+        "4": "옅음"
       }
     }
   },
@@ -1426,6 +1437,12 @@
     "Village child H": "마을 아이 H",
     "Village child I": "마을 아이 I",
     "Village child J": "마을 아이 J",
-    "Ghost child": "유령 아이"
+    "Tattoo boy": "문신 소년",
+    "None": "없음",
+    "Full": "전신",
+    "Full and glowing": "전신 + 빛남",
+    "Tattoos": "문신",
+    "The tattoos on the boy's skin fade as the story goes on. None hides them, Full keeps them as they are at the start, Full and glowing adds the glow they get at times in the story, Faded shows them at their thinnest. Only his skin changes, his clothes stay as they are. These are the game's own tattoos, and your save keeps its own level. Stays on through new stages and loading a save, and is kept for the next start.": "소년의 피부에 있는 문신은 이야기가 진행될수록 옅어집니다. 없음은 문신을 숨기고, 전신은 처음 모습 그대로 보여 주며, 전신 + 빛남은 이야기 속에서 가끔 나타나는 빛을 더하고, 옅음은 가장 옅은 모습으로 보여 줍니다. 피부만 바뀌고 옷은 그대로입니다. 게임 본래의 문신이며, 세이브 데이터의 단계는 그대로 유지됩니다. 새 스테이지와 세이브 불러오기 후에도 유지되며 다음 실행 때도 저장됩니다.",
+    "Faded": "옅음"
   }
 }

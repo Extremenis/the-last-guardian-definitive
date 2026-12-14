@@ -971,7 +971,18 @@
         "8": "村の子ども H",
         "9": "村の子ども I",
         "10": "村の子ども J",
-        "11": "幽霊の子ども"
+        "11": "刺青の少年"
+      }
+    },
+    "menu:boy_tattoos": {
+      "name": "刺青",
+      "what": "少年の肌の刺青は物語が進むにつれて薄れていきます。「なし」は刺青を隠し、「全身」は最初の状態で表示し、「全身・発光」は物語の中で時々見られる光も加え、「薄い」は最も薄い状態で表示します。変わるのは肌だけで、服はそのままです。ゲーム本来の刺青で、セーブデータの段階は変わりません。新しいステージやセーブデータのロード後もそのままで、次回の起動にも引き継がれます。",
+      "choices": {
+        "0": "ストーリーどおり（デフォルト）",
+        "1": "なし",
+        "2": "全身",
+        "3": "全身・発光",
+        "4": "薄い"
       }
     }
   },
@@ -1414,6 +1425,12 @@
     "Village child H": "村の子ども H",
     "Village child I": "村の子ども I",
     "Village child J": "村の子ども J",
-    "Ghost child": "幽霊の子ども"
+    "Tattoo boy": "刺青の少年",
+    "None": "なし",
+    "Full": "全身",
+    "Full and glowing": "全身・発光",
+    "Tattoos": "刺青",
+    "The tattoos on the boy's skin fade as the story goes on. None hides them, Full keeps them as they are at the start, Full and glowing adds the glow they get at times in the story, Faded shows them at their thinnest. Only his skin changes, his clothes stay as they are. These are the game's own tattoos, and your save keeps its own level. Stays on through new stages and loading a save, and is kept for the next start.": "少年の肌の刺青は物語が進むにつれて薄れていきます。「なし」は刺青を隠し、「全身」は最初の状態で表示し、「全身・発光」は物語の中で時々見られる光も加え、「薄い」は最も薄い状態で表示します。変わるのは肌だけで、服はそのままです。ゲーム本来の刺青で、セーブデータの段階は変わりません。新しいステージやセーブデータのロード後もそのままで、次回の起動にも引き継がれます。",
+    "Faded": "薄い"
   }
 }

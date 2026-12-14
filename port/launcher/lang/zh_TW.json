@@ -977,7 +977,18 @@
         "8": "村裡的孩子 H",
         "9": "村裡的孩子 I",
         "10": "村裡的孩子 J",
-        "11": "幽靈孩子"
+        "11": "紋身男孩"
+      }
+    },
+    "menu:boy_tattoos": {
+      "name": "紋身",
+      "what": "男孩皮膚上的紋身會隨著故事推進而變淡。「無」會隱藏紋身，「全身」按開頭時的樣子顯示，「全身並發光」還會加上故事中有時出現的光芒，「淡化」以最淡的樣子顯示。只改變他的皮膚，衣服保持不變。這些是遊戲本身的紋身，存檔保留自己的等級。在新關卡和讀取存檔後保持不變,並保留到下次啟動。",
+      "choices": {
+        "0": "依劇情（預設）",
+        "1": "無",
+        "2": "全身",
+        "3": "全身並發光",
+        "4": "淡化"
       }
     }
   },
@@ -1426,6 +1437,12 @@
     "Village child H": "村裡的孩子 H",
     "Village child I": "村裡的孩子 I",
     "Village child J": "村裡的孩子 J",
-    "Ghost child": "幽靈孩子"
+    "Tattoo boy": "紋身男孩",
+    "None": "無",
+    "Full": "全身",
+    "Full and glowing": "全身並發光",
+    "Tattoos": "紋身",
+    "The tattoos on the boy's skin fade as the story goes on. None hides them, Full keeps them as they are at the start, Full and glowing adds the glow they get at times in the story, Faded shows them at their thinnest. Only his skin changes, his clothes stay as they are. These are the game's own tattoos, and your save keeps its own level. Stays on through new stages and loading a save, and is kept for the next start.": "男孩皮膚上的紋身會隨著故事推進而變淡。「無」會隱藏紋身，「全身」按開頭時的樣子顯示，「全身並發光」還會加上故事中有時出現的光芒，「淡化」以最淡的樣子顯示。只改變他的皮膚，衣服保持不變。這些是遊戲本身的紋身，存檔保留自己的等級。在新關卡和讀取存檔後保持不變,並保留到下次啟動。",
+    "Faded": "淡化"
   }
 }

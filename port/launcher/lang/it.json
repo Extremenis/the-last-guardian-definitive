@@ -977,7 +977,18 @@
         "8": "Bambino del villaggio H",
         "9": "Bambino del villaggio I",
         "10": "Bambino del villaggio J",
-        "11": "Bambino fantasma"
+        "11": "Ragazzo tatuato"
+      }
+    },
+    "menu:boy_tattoos": {
+      "name": "Tatuaggi",
+      "what": "I tatuaggi sulla pelle del ragazzo sbiadiscono man mano che la storia va avanti. Nessuno li nasconde, Completi li mostra come all'inizio, Completi e luminosi aggiunge il bagliore che a volte hanno nella storia, Sbiaditi li mostra al loro minimo. Cambia solo la sua pelle, i vestiti restano come sono. Sono i tatuaggi originali del gioco, e il salvataggio mantiene il suo livello. Resta attivo nelle nuove aree e al caricamento di un salvataggio, e viene mantenuto per il prossimo avvio.",
+      "choices": {
+        "0": "Come nella storia (predefinito)",
+        "1": "Nessuno",
+        "2": "Completi",
+        "3": "Completi e luminosi",
+        "4": "Sbiaditi"
       }
     }
   },
@@ -1426,6 +1437,12 @@
     "Village child H": "Bambino del villaggio H",
     "Village child I": "Bambino del villaggio I",
     "Village child J": "Bambino del villaggio J",
-    "Ghost child": "Bambino fantasma"
+    "Tattoo boy": "Ragazzo tatuato",
+    "None": "Nessuno",
+    "Full": "Completi",
+    "Full and glowing": "Completi e luminosi",
+    "Tattoos": "Tatuaggi",
+    "The tattoos on the boy's skin fade as the story goes on. None hides them, Full keeps them as they are at the start, Full and glowing adds the glow they get at times in the story, Faded shows them at their thinnest. Only his skin changes, his clothes stay as they are. These are the game's own tattoos, and your save keeps its own level. Stays on through new stages and loading a save, and is kept for the next start.": "I tatuaggi sulla pelle del ragazzo sbiadiscono man mano che la storia va avanti. Nessuno li nasconde, Completi li mostra come all'inizio, Completi e luminosi aggiunge il bagliore che a volte hanno nella storia, Sbiaditi li mostra al loro minimo. Cambia solo la sua pelle, i vestiti restano come sono. Sono i tatuaggi originali del gioco, e il salvataggio mantiene il suo livello. Resta attivo nelle nuove aree e al caricamento di un salvataggio, e viene mantenuto per il prossimo avvio.",
+    "Faded": "Sbiaditi"
   }
 }
