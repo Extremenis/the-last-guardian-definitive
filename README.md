@@ -44,6 +44,9 @@ No game files are included. You need your own copy, dumped from your own PS4.
   stays where you put it.
 - **[ICO horns](#ico-horns-only-in-this-port):** the Horned Apparel outfit finally gives the boy
   Ico's horns. Optional, off by default.
+- **[Boy's look](docs/extras.md#the-boys-look):** *"Be among the chosen ones,"* the game tells
+  you. Now you get to pick which one. Play as any of the village children, or as the ghost child.
+  Off by default.
 - **[Foxtail toy](#foxtail-toy-only-in-this-port):** the developers cut the boy's foxtail toy
   (nekojarashi, "cat teaser") before release. We remade it: the boy waves it, claps, and Trico
   pounces like a cat. Optional, off by default.
@@ -181,8 +184,6 @@ launcher's Controller page.
 
 Press **Insert** in game to change settings while you play, or pick **PC Settings** in the game's
 own Options list (title screen and pause menu); the launcher has the same settings.
-
-<p align="center"><img src="docs/screenshots/pc-settings-row.jpg" width="50%" alt="The game's Options list with the new PC Settings row"></p>
 
 Each setting shows what the game originally used and what we recommend.
 
@@ -339,6 +340,11 @@ still in the script: *"We've been asked to get rid of the drool for now."* Now i
 outfit finally gives the boy Ico's horns.
 
 <p align="center"><a href="docs/extras.md#made-for-ico-fans-ico-horns"><img src="docs/screenshots/extras/outfits.jpg" width="100%" alt="The boy in Enduring Attire, Homecoming, Warrior, Horned Apparel, and Horned Apparel with ICO horns, and from behind with the Featherpainter idol"></a></p>
+
+**[Boy's look](docs/extras.md#the-boys-look):** *"Be among the chosen ones,"* the game tells you.
+Now you get to pick which one: any of the village children, or the ghost child.
+
+<p align="center"><a href="docs/extras.md#the-boys-look"><img src="docs/screenshots/extras/boy-looks.jpg" width="100%" alt="The boy, the ten village children and the ghost child, all standing on the garden terrace"></a></p>
 
 **[Foxtail toy](docs/extras.md#the-foxtail-toy), only in this port:** the developers cut the boy's
 cat teaser. We remade it: the boy waves it, and Trico pounces like a cat.

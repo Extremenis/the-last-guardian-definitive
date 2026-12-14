@@ -955,6 +955,24 @@
         "1": "Siempre",
         "2": "Solo en el menú de pausa"
       }
+    },
+    "menu:boy_look": {
+      "name": "Aspecto del niño",
+      "what": "El niño adopta el aspecto de uno de los niños del pueblo de las escenas. Son los modelos del propio juego. Los cuernos de ICO se pueden llevar encima. Los trajes de los tesoros solo cambian el aspecto propio del niño. Se mantiene en nuevas fases y al cargar una partida, y se guarda para el próximo inicio.",
+      "choices": {
+        "0": "El niño (predeterminado)",
+        "1": "Niño del pueblo A",
+        "2": "Niño del pueblo B",
+        "3": "Niño del pueblo C",
+        "4": "Niño del pueblo D",
+        "5": "Niño del pueblo E",
+        "6": "Niño del pueblo F",
+        "7": "Niño del pueblo G",
+        "8": "Niño del pueblo H",
+        "9": "Niño del pueblo I",
+        "10": "Niño del pueblo J",
+        "11": "Niño fantasma"
+      }
     }
   },
   "menu": {
@@ -1381,6 +1399,21 @@
     "Change": "Cambiar",
     "Tab": "Pestaña",
     "Move bar in the game (F12)": "Barra de movimientos en el juego (F12)",
-    "Shows Trico's moves as a bar at the bottom of the screen while you play, after this menu is closed. Click a move to ask Trico for it.": "Muestra los movimientos de Trico como una barra en la parte inferior de la pantalla mientras juegas, al cerrar este menú. Haz clic en un movimiento para pedírselo a Trico."
+    "Shows Trico's moves as a bar at the bottom of the screen while you play, after this menu is closed. Click a move to ask Trico for it.": "Muestra los movimientos de Trico como una barra en la parte inferior de la pantalla mientras juegas, al cerrar este menú. Haz clic en un movimiento para pedírselo a Trico.",
+    "Boy's look": "Aspecto del niño",
+    "Look": "Aspecto",
+    "The boy takes the look of one of the village children from the cutscenes. They are the game's own models. ICO horns can be worn on top. The outfits from the treasures change only the boy's own look. Stays on through new stages and loading a save, and is kept for the next start. Best tried in the in-game menu (Insert, Extras tab): there you see the change at once.": "El niño adopta el aspecto de uno de los niños del pueblo de las escenas. Son los modelos del propio juego. Los cuernos de ICO se pueden llevar encima. Los trajes de los tesoros solo cambian el aspecto propio del niño. Se mantiene en nuevas fases y al cargar una partida, y se guarda para el próximo inicio. Lo mejor es probarlo en el menú del juego (Insert, pestaña Extras): allí ves el cambio al instante.",
+    "The boy (default)": "El niño (predeterminado)",
+    "Village child A": "Niño del pueblo A",
+    "Village child B": "Niño del pueblo B",
+    "Village child C": "Niño del pueblo C",
+    "Village child D": "Niño del pueblo D",
+    "Village child E": "Niño del pueblo E",
+    "Village child F": "Niño del pueblo F",
+    "Village child G": "Niño del pueblo G",
+    "Village child H": "Niño del pueblo H",
+    "Village child I": "Niño del pueblo I",
+    "Village child J": "Niño del pueblo J",
+    "Ghost child": "Niño fantasma"
   }
 }

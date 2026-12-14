@@ -961,6 +961,24 @@
         "1": "Sempre",
         "2": "Só no menu de pausa"
       }
+    },
+    "menu:boy_look": {
+      "name": "Aspeto do rapaz",
+      "what": "O rapaz assume o aspeto de uma das crianças da aldeia das cenas. São os modelos do próprio jogo. Os chifres de ICO podem ser usados por cima. Os fatos dos tesouros mudam só o aspeto próprio do rapaz. Mantém-se em novas fases e ao carregar um jogo guardado, e fica guardado para o próximo arranque.",
+      "choices": {
+        "0": "O rapaz (predefinição)",
+        "1": "Criança da aldeia A",
+        "2": "Criança da aldeia B",
+        "3": "Criança da aldeia C",
+        "4": "Criança da aldeia D",
+        "5": "Criança da aldeia E",
+        "6": "Criança da aldeia F",
+        "7": "Criança da aldeia G",
+        "8": "Criança da aldeia H",
+        "9": "Criança da aldeia I",
+        "10": "Criança da aldeia J",
+        "11": "Criança fantasma"
+      }
     }
   },
   "menu": {
@@ -1393,6 +1411,21 @@
     "Change": "Alterar",
     "Tab": "Separador",
     "Move bar in the game (F12)": "Barra de movimentos no jogo (F12)",
-    "Shows Trico's moves as a bar at the bottom of the screen while you play, after this menu is closed. Click a move to ask Trico for it.": "Mostra os movimentos do Trico como uma barra na parte inferior do ecrã enquanto jogas, depois de fechares este menu. Clica num movimento para o pedires ao Trico."
+    "Shows Trico's moves as a bar at the bottom of the screen while you play, after this menu is closed. Click a move to ask Trico for it.": "Mostra os movimentos do Trico como uma barra na parte inferior do ecrã enquanto jogas, depois de fechares este menu. Clica num movimento para o pedires ao Trico.",
+    "Boy's look": "Aspeto do rapaz",
+    "Look": "Aspeto",
+    "The boy takes the look of one of the village children from the cutscenes. They are the game's own models. ICO horns can be worn on top. The outfits from the treasures change only the boy's own look. Stays on through new stages and loading a save, and is kept for the next start. Best tried in the in-game menu (Insert, Extras tab): there you see the change at once.": "O rapaz assume o aspeto de uma das crianças da aldeia das cenas. São os modelos do próprio jogo. Os chifres de ICO podem ser usados por cima. Os fatos dos tesouros mudam só o aspeto próprio do rapaz. Mantém-se em novas fases e ao carregar um jogo guardado, e fica guardado para o próximo arranque. O melhor é experimentar no menu do jogo (Insert, separador Extras): aí vês logo a diferença.",
+    "The boy (default)": "O rapaz (predefinição)",
+    "Village child A": "Criança da aldeia A",
+    "Village child B": "Criança da aldeia B",
+    "Village child C": "Criança da aldeia C",
+    "Village child D": "Criança da aldeia D",
+    "Village child E": "Criança da aldeia E",
+    "Village child F": "Criança da aldeia F",
+    "Village child G": "Criança da aldeia G",
+    "Village child H": "Criança da aldeia H",
+    "Village child I": "Criança da aldeia I",
+    "Village child J": "Criança da aldeia J",
+    "Ghost child": "Criança fantasma"
   }
 }

@@ -1945,6 +1945,18 @@ void FunTab() {
         ImGui::EndTable();
     }
 
+    // The boy's look (tlg_lua.cpp BoyLook; also on the launcher's Extras page).
+    ImGui::SeparatorText(TR("Boy's look"));
+    if (BeginRows("##boylook")) {
+        static const char* look_labels[12];
+        static const int look_values[] = {0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11};
+        for (int i = 0; i < 12; ++i)
+            look_labels[i] = TR(TlgFun::BoyLookNames[i]);
+        ChoiceRow(TR("Look"), TlgSettings::Get().boy_look, look_labels, look_values, 12,
+                  TR(TlgFun::BoyLookHelp), 0);
+        ImGui::EndTable();
+    }
+
     // Mods (also on the launcher's Extras page; tlg_lua.cpp Treasures / Horns).
     ImGui::SeparatorText(TR("Mods"));
     if (BeginRows("##mods")) {

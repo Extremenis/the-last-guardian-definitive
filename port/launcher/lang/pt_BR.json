@@ -953,6 +953,24 @@
         "1": "Sempre",
         "2": "Só no menu de pausa"
       }
+    },
+    "menu:boy_look": {
+      "name": "Aparência do menino",
+      "what": "O menino assume a aparência de uma das crianças da vila das cenas. São os modelos do próprio jogo. Os chifres de ICO podem ser usados por cima. As roupas dos tesouros mudam só a aparência própria do menino. Continua ativo em novas fases e ao carregar um save, e fica salvo para o próximo início.",
+      "choices": {
+        "0": "O menino (padrão)",
+        "1": "Criança da vila A",
+        "2": "Criança da vila B",
+        "3": "Criança da vila C",
+        "4": "Criança da vila D",
+        "5": "Criança da vila E",
+        "6": "Criança da vila F",
+        "7": "Criança da vila G",
+        "8": "Criança da vila H",
+        "9": "Criança da vila I",
+        "10": "Criança da vila J",
+        "11": "Criança fantasma"
+      }
     }
   },
   "menu": {
@@ -1375,6 +1393,21 @@
     "Change": "Alterar",
     "Tab": "Aba",
     "Move bar in the game (F12)": "Barra de movimentos no jogo (F12)",
-    "Shows Trico's moves as a bar at the bottom of the screen while you play, after this menu is closed. Click a move to ask Trico for it.": "Mostra os movimentos de Trico como uma barra na parte inferior da tela enquanto você joga, depois que este menu é fechado. Clique em um movimento para pedi-lo a Trico."
+    "Shows Trico's moves as a bar at the bottom of the screen while you play, after this menu is closed. Click a move to ask Trico for it.": "Mostra os movimentos de Trico como uma barra na parte inferior da tela enquanto você joga, depois que este menu é fechado. Clique em um movimento para pedi-lo a Trico.",
+    "Boy's look": "Aparência do menino",
+    "Look": "Aparência",
+    "The boy takes the look of one of the village children from the cutscenes. They are the game's own models. ICO horns can be worn on top. The outfits from the treasures change only the boy's own look. Stays on through new stages and loading a save, and is kept for the next start. Best tried in the in-game menu (Insert, Extras tab): there you see the change at once.": "O menino assume a aparência de uma das crianças da vila das cenas. São os modelos do próprio jogo. Os chifres de ICO podem ser usados por cima. As roupas dos tesouros mudam só a aparência própria do menino. Continua ativo em novas fases e ao carregar um save, e fica salvo para o próximo início. O melhor é testar no menu do jogo (Insert, aba Extras): lá você vê a mudança na hora.",
+    "The boy (default)": "O menino (padrão)",
+    "Village child A": "Criança da vila A",
+    "Village child B": "Criança da vila B",
+    "Village child C": "Criança da vila C",
+    "Village child D": "Criança da vila D",
+    "Village child E": "Criança da vila E",
+    "Village child F": "Criança da vila F",
+    "Village child G": "Criança da vila G",
+    "Village child H": "Criança da vila H",
+    "Village child I": "Criança da vila I",
+    "Village child J": "Criança da vila J",
+    "Ghost child": "Criança fantasma"
   }
 }

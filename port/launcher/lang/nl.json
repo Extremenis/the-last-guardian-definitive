@@ -961,6 +961,24 @@
         "1": "Altijd",
         "2": "Alleen in het pauzemenu"
       }
+    },
+    "menu:boy_look": {
+      "name": "Uiterlijk van de jongen",
+      "what": "De jongen krijgt het uiterlijk van een van de dorpskinderen uit de tussenfilmpjes. Het zijn de eigen modellen van het spel. ICO-hoorns kunnen erbovenop gedragen worden. De outfits uit de schatten veranderen alleen het eigen uiterlijk van de jongen. Blijft aan bij nieuwe gebieden en bij het laden van een save, en wordt bewaard voor de volgende start.",
+      "choices": {
+        "0": "De jongen (standaard)",
+        "1": "Dorpskind A",
+        "2": "Dorpskind B",
+        "3": "Dorpskind C",
+        "4": "Dorpskind D",
+        "5": "Dorpskind E",
+        "6": "Dorpskind F",
+        "7": "Dorpskind G",
+        "8": "Dorpskind H",
+        "9": "Dorpskind I",
+        "10": "Dorpskind J",
+        "11": "Spookkind"
+      }
     }
   },
   "menu": {
@@ -1393,6 +1411,21 @@
     "Change": "Wijzigen",
     "Tab": "Tab",
     "Move bar in the game (F12)": "Bewegingsbalk in het spel (F12)",
-    "Shows Trico's moves as a bar at the bottom of the screen while you play, after this menu is closed. Click a move to ask Trico for it.": "Toont Trico's bewegingen als balk onderaan het scherm terwijl je speelt, zodra dit menu dicht is. Klik op een beweging om Trico erom te vragen."
+    "Shows Trico's moves as a bar at the bottom of the screen while you play, after this menu is closed. Click a move to ask Trico for it.": "Toont Trico's bewegingen als balk onderaan het scherm terwijl je speelt, zodra dit menu dicht is. Klik op een beweging om Trico erom te vragen.",
+    "Boy's look": "Uiterlijk van de jongen",
+    "Look": "Uiterlijk",
+    "The boy takes the look of one of the village children from the cutscenes. They are the game's own models. ICO horns can be worn on top. The outfits from the treasures change only the boy's own look. Stays on through new stages and loading a save, and is kept for the next start. Best tried in the in-game menu (Insert, Extras tab): there you see the change at once.": "De jongen krijgt het uiterlijk van een van de dorpskinderen uit de tussenfilmpjes. Het zijn de eigen modellen van het spel. ICO-hoorns kunnen erbovenop gedragen worden. De outfits uit de schatten veranderen alleen het eigen uiterlijk van de jongen. Blijft aan bij nieuwe gebieden en bij het laden van een save, en wordt bewaard voor de volgende start. Probeer het het best in het menu in de game (Insert, tabblad Extra's): daar zie je het verschil meteen.",
+    "The boy (default)": "De jongen (standaard)",
+    "Village child A": "Dorpskind A",
+    "Village child B": "Dorpskind B",
+    "Village child C": "Dorpskind C",
+    "Village child D": "Dorpskind D",
+    "Village child E": "Dorpskind E",
+    "Village child F": "Dorpskind F",
+    "Village child G": "Dorpskind G",
+    "Village child H": "Dorpskind H",
+    "Village child I": "Dorpskind I",
+    "Village child J": "Dorpskind J",
+    "Ghost child": "Spookkind"
   }
 }

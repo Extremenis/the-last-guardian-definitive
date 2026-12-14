@@ -435,6 +435,63 @@ local function Foxtail(on)
   _TLGFOXON=on
   _TLGFox(on and _TLGFOXWANT~=nil)
 end
+-- Boy's look (tlg.ini boy_look): 0 = the boy himself, 1..11 = one of the village children of the
+-- cutscenes (game/assets/event/common/skin/childa/child<a..k>_model, in trico_boot and trico_003).
+-- The children are built on the boy's own skeleton (same bone names, same size), so a copy put on
+-- Player follows every move of his. His own skin meshes are hidden (NoRender) again on every run,
+-- as the game may show them again. Horns and the foxtail toy hang on his bones and stay. A stage
+-- load drops the copy; the next run makes a new one. Live test 2026-12-14 (Garden Terrace).
+local LOOKS='abcdefghijk'
+local function LookShow(n,on)
+  pcall(VisitExtensionByType,n,'SkinMesh',function(r) r.renderableFlags=on and '~NoRender' or '|NoRender' end,true)
+end
+local function BoyRoot(pl,mine)
+  local ok,ch=pcall(function() return pl.children end)
+  if not ok or not ch then return end
+  local first
+  for i=1,ch._size do
+    local n=ch[i]._object_name
+    if n~=mine then
+      local k=0
+      pcall(VisitExtensionByType,n,'SkinMesh',function() k=k+1 end,true)
+      if k>0 then
+        if string.find(n,'boyA_model',1,true) then return n end
+        first=first or n
+      end
+    end
+  end
+  return first
+end
+local function BoyLook(m)
+  local W=_TLGLOOK
+  local pl=Has('Player') and FindObject('Player')
+  if W and (W.m~=m or not pl or not Has(W.c) or not Has(W.b)) then
+    if Has(W.c) then
+      LookShow(W.c,false)
+      pcall(function() local o=FindObject(W.c) Disconnect(o) o.entityFlags='|Hide' end)
+    end
+    if Has(W.b) then LookShow(W.b,true) end
+    W=nil _TLGLOOK=nil
+  end
+  if not pl then _TLGLOOKX=nil return end
+  if m<1 or m>#LOOKS then return end
+  if not W then
+    if _TLGLOOKX==m then return end
+    local b=BoyRoot(pl)
+    if not b then return end
+    local k=LOOKS:sub(m,m)
+    local fn='game/assets/event/common/skin/childa/child'..k..'_model'
+    -- Clone gives the new object's name (a string).
+    local ok,c=pcall(function() return Clone(FindObject(fn) or Load(fn)) end)
+    local name=ok and type(c)=='string' and c or nil
+    if not name or not Has(name) then _TLGLOOKX=m L('fun boy look: child'..k..' did not load') return end
+    Connect(pl,c)
+    pcall(VisitExtensionByType,c,'SkinMesh',function(r) r.decalId='Boy' end,true)
+    W={m=m,c=name,b=b} _TLGLOOK=W
+    L('fun boy look: child'..k..' on '..b)
+  end
+  LookShow(W.b,false)
+end
 -- Trico's helmet (tlg.ini trico_helmet): 0 = the story's own, 1 armour helmet, 2 broken helmet,
 -- 3 the other Trico's mask, 4 none. The game sets Trico's look ~30 times along the story
 -- (CharacterMngr.SetupTricoParts -> CondorCharacter.SetParts); our wrapper swaps the helmet part
@@ -1062,7 +1119,8 @@ std::string SetChunk() {
             (s.mod_hints.load() ? "true" : "false") + " _TLGHIDEHINTS=" +
             (s.hide_hints.load() ? "true" : "false") + "\n";
     code += std::string("Treasures(") + (s.mod_treasures.load() ? "true" : "false") + ") Horns(" +
-            (s.mod_horns.load() ? "true" : "false") + ") Foxtail(" +
+            (s.mod_horns.load() ? "true" : "false") + ") BoyLook(" +
+            std::to_string(std::clamp(s.boy_look.load(), 0, 11)) + ") Foxtail(" +
             (s.mod_foxtail.load() ? "true" : "false") + ") ButtonIcons(" +
             std::to_string(s.IconMode()) + "," + std::to_string(WideFactor()) + "," +
             std::to_string(TlgKeycaps::Version()) + "," + TlgKeycaps::PadRemapLua() + ")\n";

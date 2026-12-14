@@ -955,6 +955,24 @@
         "1": "Immer",
         "2": "Nur im Pausenmenü"
       }
+    },
+    "menu:boy_look": {
+      "name": "Aussehen des Jungen",
+      "what": "Der Junge nimmt das Aussehen eines der Dorfkinder aus den Zwischensequenzen an. Es sind die Modelle des Spiels selbst. ICO-Hörner lassen sich darüber tragen. Die Kostüme aus den Schätzen ändern nur das eigene Aussehen des Jungen. Bleibt bei neuen Abschnitten und beim Laden eines Spielstands erhalten und wird für den nächsten Start gespeichert.",
+      "choices": {
+        "0": "Der Junge (Standard)",
+        "1": "Dorfkind A",
+        "2": "Dorfkind B",
+        "3": "Dorfkind C",
+        "4": "Dorfkind D",
+        "5": "Dorfkind E",
+        "6": "Dorfkind F",
+        "7": "Dorfkind G",
+        "8": "Dorfkind H",
+        "9": "Dorfkind I",
+        "10": "Dorfkind J",
+        "11": "Geisterkind"
+      }
     }
   },
   "menu": {
@@ -1381,6 +1399,21 @@
     "Change": "Ändern",
     "Tab": "Reiter",
     "Move bar in the game (F12)": "Bewegungsleiste im Spiel (F12)",
-    "Shows Trico's moves as a bar at the bottom of the screen while you play, after this menu is closed. Click a move to ask Trico for it.": "Zeigt Tricos Bewegungen als Leiste am unteren Bildschirmrand, während du spielst, sobald dieses Menü geschlossen ist. Klicke auf eine Bewegung, um Trico darum zu bitten."
+    "Shows Trico's moves as a bar at the bottom of the screen while you play, after this menu is closed. Click a move to ask Trico for it.": "Zeigt Tricos Bewegungen als Leiste am unteren Bildschirmrand, während du spielst, sobald dieses Menü geschlossen ist. Klicke auf eine Bewegung, um Trico darum zu bitten.",
+    "Boy's look": "Aussehen des Jungen",
+    "Look": "Aussehen",
+    "The boy takes the look of one of the village children from the cutscenes. They are the game's own models. ICO horns can be worn on top. The outfits from the treasures change only the boy's own look. Stays on through new stages and loading a save, and is kept for the next start. Best tried in the in-game menu (Insert, Extras tab): there you see the change at once.": "Der Junge nimmt das Aussehen eines der Dorfkinder aus den Zwischensequenzen an. Es sind die Modelle des Spiels selbst. ICO-Hörner lassen sich darüber tragen. Die Kostüme aus den Schätzen ändern nur das eigene Aussehen des Jungen. Bleibt bei neuen Abschnitten und beim Laden eines Spielstands erhalten und wird für den nächsten Start gespeichert. Am besten im Spielmenü ausprobieren (Einfg, Reiter Extras): dort siehst du die Änderung sofort.",
+    "The boy (default)": "Der Junge (Standard)",
+    "Village child A": "Dorfkind A",
+    "Village child B": "Dorfkind B",
+    "Village child C": "Dorfkind C",
+    "Village child D": "Dorfkind D",
+    "Village child E": "Dorfkind E",
+    "Village child F": "Dorfkind F",
+    "Village child G": "Dorfkind G",
+    "Village child H": "Dorfkind H",
+    "Village child I": "Dorfkind I",
+    "Village child J": "Dorfkind J",
+    "Ghost child": "Geisterkind"
   }
 }

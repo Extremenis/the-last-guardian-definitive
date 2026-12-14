@@ -961,6 +961,24 @@
         "1": "Zawsze",
         "2": "Tylko w menu pauzy"
       }
+    },
+    "menu:boy_look": {
+      "name": "Wygląd chłopca",
+      "what": "Chłopiec przyjmuje wygląd jednego z dzieci z wioski z przerywników. To modele samej gry. Rogi ICO można nosić na wierzchu. Stroje ze skarbów zmieniają tylko własny wygląd chłopca. Zostaje w nowych etapach i po wczytaniu zapisu oraz jest zapamiętywany na następne uruchomienie.",
+      "choices": {
+        "0": "Chłopiec (domyślnie)",
+        "1": "Dziecko z wioski A",
+        "2": "Dziecko z wioski B",
+        "3": "Dziecko z wioski C",
+        "4": "Dziecko z wioski D",
+        "5": "Dziecko z wioski E",
+        "6": "Dziecko z wioski F",
+        "7": "Dziecko z wioski G",
+        "8": "Dziecko z wioski H",
+        "9": "Dziecko z wioski I",
+        "10": "Dziecko z wioski J",
+        "11": "Dziecko-duch"
+      }
     }
   },
   "menu": {
@@ -1393,6 +1411,21 @@
     "Change": "Zmień",
     "Tab": "Karta",
     "Move bar in the game (F12)": "Pasek ruchów w grze (F12)",
-    "Shows Trico's moves as a bar at the bottom of the screen while you play, after this menu is closed. Click a move to ask Trico for it.": "Pokazuje ruchy Trico jako pasek na dole ekranu podczas gry, po zamknięciu tego menu. Kliknij ruch, aby poprosić o niego Trico."
+    "Shows Trico's moves as a bar at the bottom of the screen while you play, after this menu is closed. Click a move to ask Trico for it.": "Pokazuje ruchy Trico jako pasek na dole ekranu podczas gry, po zamknięciu tego menu. Kliknij ruch, aby poprosić o niego Trico.",
+    "Boy's look": "Wygląd chłopca",
+    "Look": "Wygląd",
+    "The boy takes the look of one of the village children from the cutscenes. They are the game's own models. ICO horns can be worn on top. The outfits from the treasures change only the boy's own look. Stays on through new stages and loading a save, and is kept for the next start. Best tried in the in-game menu (Insert, Extras tab): there you see the change at once.": "Chłopiec przyjmuje wygląd jednego z dzieci z wioski z przerywników. To modele samej gry. Rogi ICO można nosić na wierzchu. Stroje ze skarbów zmieniają tylko własny wygląd chłopca. Zostaje w nowych etapach i po wczytaniu zapisu oraz jest zapamiętywany na następne uruchomienie. Najlepiej wypróbować to w menu w grze (Insert, karta Dodatki): tam od razu widać zmianę.",
+    "The boy (default)": "Chłopiec (domyślnie)",
+    "Village child A": "Dziecko z wioski A",
+    "Village child B": "Dziecko z wioski B",
+    "Village child C": "Dziecko z wioski C",
+    "Village child D": "Dziecko z wioski D",
+    "Village child E": "Dziecko z wioski E",
+    "Village child F": "Dziecko z wioski F",
+    "Village child G": "Dziecko z wioski G",
+    "Village child H": "Dziecko z wioski H",
+    "Village child I": "Dziecko z wioski I",
+    "Village child J": "Dziecko z wioski J",
+    "Ghost child": "Dziecko-duch"
   }
 }

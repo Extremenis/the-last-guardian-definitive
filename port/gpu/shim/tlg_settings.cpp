@@ -280,6 +280,8 @@ void Set(Values& v, const std::string& key, const std::string& value) {
         v.trico_bar_group = std::max(i, 0);
     } else if (key == "mod_treasures") {
         v.mod_treasures = i != 0;
+    } else if (key == "boy_look") {
+        v.boy_look = i >= 1 && i <= 11 ? i : 0;
     } else if (key == "mod_horns") {
         v.mod_horns = i != 0;
     } else if (key == "mod_foxtail") {
@@ -541,7 +543,7 @@ void Load() {
         {"TLG_MOUSE_INVERT_Y", "mouse_invert_y"},
         {"TLG_SMAA", "smaa"},                        {"TLG_DLAA", "dlaa"},
         {"TLG_LEVEL_SELECT", "level_select"},       {"TLG_TRICO_DROOL", "trico_drool"},
-        {"TLG_TRICO_HELMET", "trico_helmet"},
+        {"TLG_TRICO_HELMET", "trico_helmet"},      {"TLG_BOY_LOOK", "boy_look"},
         {"TLG_BUTTON_ICONS", "button_icons"},
         {"TLG_HIDE_HINTS", "hide_hints"},
         {"TLG_MOD_TREASURES", "mod_treasures"},     {"TLG_MOD_HORNS", "mod_horns"},
@@ -974,6 +976,7 @@ void Save() {
                  int(v.photo_invert_y.load()));
     std::fprintf(file, "trico_drool=%d\n", v.trico_drool.load());
     std::fprintf(file, "trico_helmet=%d\n", v.trico_helmet.load());
+    std::fprintf(file, "boy_look=%d\n", v.boy_look.load());
     std::fprintf(file, "trico_fur=%d\n", v.trico_fur.load());
     std::fprintf(file, "button_icons=%d\nhide_hints=%d\n", v.button_icons.load(),
                  int(v.hide_hints.load()));

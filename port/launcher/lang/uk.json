@@ -961,6 +961,24 @@
         "1": "Завжди",
         "2": "Лише в меню паузи"
       }
+    },
+    "menu:boy_look": {
+      "name": "Вигляд хлопчика",
+      "what": "Хлопчик набуває вигляду однієї із сільських дітей із роликів. Це моделі самої гри. Роги ICO можна носити зверху. Костюми зі скарбів змінюють лише власний вигляд хлопчика. Зберігається в нових етапах і під час завантаження збереження, а також запам'ятовується до наступного запуску.",
+      "choices": {
+        "0": "Хлопчик (типово)",
+        "1": "Сільська дитина A",
+        "2": "Сільська дитина B",
+        "3": "Сільська дитина C",
+        "4": "Сільська дитина D",
+        "5": "Сільська дитина E",
+        "6": "Сільська дитина F",
+        "7": "Сільська дитина G",
+        "8": "Сільська дитина H",
+        "9": "Сільська дитина I",
+        "10": "Сільська дитина J",
+        "11": "Дитина-привид"
+      }
     }
   },
   "menu": {
@@ -1393,6 +1411,21 @@
     "Change": "Змінити",
     "Tab": "Вкладка",
     "Move bar in the game (F12)": "Панель рухів у грі (F12)",
-    "Shows Trico's moves as a bar at the bottom of the screen while you play, after this menu is closed. Click a move to ask Trico for it.": "Після закриття цього меню показує рухи Trico панеллю внизу екрана під час гри. Клацніть рух, щоб попросити Trico його виконати."
+    "Shows Trico's moves as a bar at the bottom of the screen while you play, after this menu is closed. Click a move to ask Trico for it.": "Після закриття цього меню показує рухи Trico панеллю внизу екрана під час гри. Клацніть рух, щоб попросити Trico його виконати.",
+    "Boy's look": "Вигляд хлопчика",
+    "Look": "Вигляд",
+    "The boy takes the look of one of the village children from the cutscenes. They are the game's own models. ICO horns can be worn on top. The outfits from the treasures change only the boy's own look. Stays on through new stages and loading a save, and is kept for the next start. Best tried in the in-game menu (Insert, Extras tab): there you see the change at once.": "Хлопчик набуває вигляду однієї із сільських дітей із роликів. Це моделі самої гри. Роги ICO можна носити зверху. Костюми зі скарбів змінюють лише власний вигляд хлопчика. Зберігається в нових етапах і під час завантаження збереження, а також запам'ятовується до наступного запуску. Найкраще пробувати у внутрішньоігровому меню (Insert, вкладка «Додатки»): там зміну видно одразу.",
+    "The boy (default)": "Хлопчик (типово)",
+    "Village child A": "Сільська дитина A",
+    "Village child B": "Сільська дитина B",
+    "Village child C": "Сільська дитина C",
+    "Village child D": "Сільська дитина D",
+    "Village child E": "Сільська дитина E",
+    "Village child F": "Сільська дитина F",
+    "Village child G": "Сільська дитина G",
+    "Village child H": "Сільська дитина H",
+    "Village child I": "Сільська дитина I",
+    "Village child J": "Сільська дитина J",
+    "Ghost child": "Дитина-привид"
   }
 }
