@@ -1102,7 +1102,7 @@ def build_env(settings, extra=None):
 # 8 = the Exit row's own shape per language, a little wider: the disc's cuts off the first letter.
 # 9 = that shape for the language the game runs in only (the English one shows nothing in other
 #     languages, issue #164); the stamp's second word is that language, built again on a change.
-MODELS_VERSION = 9
+MODELS_VERSION = 10
 MOD_MODEL_KEYS = ('mod_horns', 'mod_foxtail')   # the mods that need the models
 
 
