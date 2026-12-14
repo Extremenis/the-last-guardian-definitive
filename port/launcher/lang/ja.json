@@ -955,6 +955,24 @@
         "1": "常に表示",
         "2": "ポーズメニューのみ"
       }
+    },
+    "menu:boy_look": {
+      "name": "少年の見た目",
+      "what": "少年がムービーに登場する村の子どもの一人の見た目になります。ゲーム自体のモデルです。ICOの角は上から着けられます。宝物の衣装は少年自身の見た目だけを変えます。新しいステージやセーブデータのロード後もそのままで、次回の起動にも引き継がれます。",
+      "choices": {
+        "0": "少年(デフォルト)",
+        "1": "村の子ども A",
+        "2": "村の子ども B",
+        "3": "村の子ども C",
+        "4": "村の子ども D",
+        "5": "村の子ども E",
+        "6": "村の子ども F",
+        "7": "村の子ども G",
+        "8": "村の子ども H",
+        "9": "村の子ども I",
+        "10": "村の子ども J",
+        "11": "幽霊の子ども"
+      }
     }
   },
   "menu": {
@@ -1381,6 +1399,21 @@
     "Change": "変更",
     "Tab": "タブ",
     "Move bar in the game (F12)": "ゲーム内のアクションバー (F12)",
-    "Shows Trico's moves as a bar at the bottom of the screen while you play, after this menu is closed. Click a move to ask Trico for it.": "このメニューを閉じると、プレイ中に画面下部にトリコのアクションをバーとして表示します。アクションをクリックするとトリコに頼みます。"
+    "Shows Trico's moves as a bar at the bottom of the screen while you play, after this menu is closed. Click a move to ask Trico for it.": "このメニューを閉じると、プレイ中に画面下部にトリコのアクションをバーとして表示します。アクションをクリックするとトリコに頼みます。",
+    "Boy's look": "少年の見た目",
+    "Look": "見た目",
+    "The boy takes the look of one of the village children from the cutscenes. They are the game's own models. ICO horns can be worn on top. The outfits from the treasures change only the boy's own look. Stays on through new stages and loading a save, and is kept for the next start. Best tried in the in-game menu (Insert, Extras tab): there you see the change at once.": "少年がムービーに登場する村の子どもの一人の見た目になります。ゲーム自体のモデルです。ICOの角は上から着けられます。宝物の衣装は少年自身の見た目だけを変えます。新しいステージやセーブデータのロード後もそのままで、次回の起動にも引き継がれます。 ゲーム内メニュー（Insert、エクストラタブ）で試すのがおすすめです。変化がすぐに見えます。",
+    "The boy (default)": "少年(デフォルト)",
+    "Village child A": "村の子ども A",
+    "Village child B": "村の子ども B",
+    "Village child C": "村の子ども C",
+    "Village child D": "村の子ども D",
+    "Village child E": "村の子ども E",
+    "Village child F": "村の子ども F",
+    "Village child G": "村の子ども G",
+    "Village child H": "村の子ども H",
+    "Village child I": "村の子ども I",
+    "Village child J": "村の子ども J",
+    "Ghost child": "幽霊の子ども"
   }
 }

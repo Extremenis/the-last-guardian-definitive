@@ -147,15 +147,40 @@ class ExitShapeTest(unittest.TestCase):
         with self.assertRaises(ValueError):
             menu_rows.widened(verts, b'no box here')
 
-    def test_every_language_and_the_fallback(self):
+    @staticmethod
+    def parts(language):
+        """A language's shape files as on the disc: the model names its buffers under game_<LANG>."""
         verts, model = shape()
-        model += b'/SYS_EXITGAME_gbuf/SYS_EXITGAME'
-        parts = {'.bod': model, '_gbuf_verts.data': verts, '_gbuf_uv1.data': b'uv', '_gbuf_elems.data': b'el'}
-        files = menu_rows.shape_files({'ger': parts, 'ene': parts})
-        self.assertIn('game_ger/assets/ui/gamemenu/model/sys_exitmenu.bod', files)
-        self.assertEqual(files['game/assets/ui/gamemenu/model/sys_exitmenu_gbuf_verts.data'],
-                         files['game_ene/assets/ui/gamemenu/model/sys_exitmenu_gbuf_verts.data'])
-        self.assertNotIn(b'EXITGAME', files['game_ger/assets/ui/gamemenu/model/sys_exitmenu.bod'])
+        model += b'game_%s/assets/ui/gamemenu/model/SYS_EXITGAME_gbuf.game/assets/ui/gamemenu/model/SYS_EXITGAME' \
+            % language.upper().encode()
+        return {'.bod': model, '_gbuf_verts.data': verts, '_gbuf_uv1.data': b'uv', '_gbuf_elems.data': b'el'}
+
+    def test_the_shape_of_the_game_language(self):
+        """Issue #164: the game loads game/... and opens only its own language's game_<LANG>
+        folder, so both copies are the running language's, never the English one."""
+        files = menu_rows.shape_files({'rus': self.parts('rus'), 'ene': self.parts('ene')}, 'rus')
+        shared = files['game/assets/ui/gamemenu/model/sys_exitmenu.bod']
+        self.assertEqual(shared, files['game_rus/assets/ui/gamemenu/model/sys_exitmenu.bod'])
+        self.assertIn(b'game_RUS/assets/ui/gamemenu/model/SYS_EXITMENU_gbuf', shared)
+        self.assertNotIn(b'EXITGAME', shared)
+        self.assertFalse(any(path.startswith('game_ene/') for path in files))
+        self.assertEqual(len(files), 2 * len(menu_rows.SHAPE_PARTS))
+
+    def test_english_when_the_language_has_no_shape(self):
+        shapes = {'ger': self.parts('ger'), 'ene': self.parts('ene')}
+        for language in ('', 'enu', 'kor'):
+            files = menu_rows.shape_files(shapes, language)
+            self.assertIn(b'game_ENE/', files['game/assets/ui/gamemenu/model/sys_exitmenu.bod'])
+        files = menu_rows.shape_files({'esl': self.parts('esl'), 'ptb': self.parts('ptb')}, 'enu')
+        self.assertIn('game_esl/assets/ui/gamemenu/model/sys_exitmenu.bod', files)
+
+    def test_language_codes_follow_the_game_table(self):
+        self.assertEqual(menu_rows.language_code('8'), 'rus')
+        self.assertEqual(menu_rows.language_code(1), 'enu')
+        self.assertEqual(menu_rows.language_code('18'), 'ene')
+        self.assertEqual(menu_rows.language_code('21'), 'ara')
+        for wrong in ('', None, 'x', '-1', '24'):
+            self.assertEqual(menu_rows.language_code(wrong), '')
 
 
 if __name__ == '__main__':

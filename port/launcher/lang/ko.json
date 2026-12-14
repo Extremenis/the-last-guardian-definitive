@@ -961,6 +961,24 @@
         "1": "항상",
         "2": "일시 정지 메뉴에서만"
       }
+    },
+    "menu:boy_look": {
+      "name": "소년의 모습",
+      "what": "소년이 컷신에 나오는 마을 아이 중 한 명의 모습이 됩니다. 게임 자체의 모델입니다. ICO 뿔은 그 위에 착용할 수 있습니다. 보물 의상은 소년 자신의 모습만 바꿉니다. 새 스테이지와 세이브 불러오기 후에도 유지되며 다음 실행 때도 저장됩니다.",
+      "choices": {
+        "0": "소년 (기본값)",
+        "1": "마을 아이 A",
+        "2": "마을 아이 B",
+        "3": "마을 아이 C",
+        "4": "마을 아이 D",
+        "5": "마을 아이 E",
+        "6": "마을 아이 F",
+        "7": "마을 아이 G",
+        "8": "마을 아이 H",
+        "9": "마을 아이 I",
+        "10": "마을 아이 J",
+        "11": "유령 아이"
+      }
     }
   },
   "menu": {
@@ -1393,6 +1411,21 @@
     "Change": "변경",
     "Tab": "탭",
     "Move bar in the game (F12)": "게임 내 동작 바 (F12)",
-    "Shows Trico's moves as a bar at the bottom of the screen while you play, after this menu is closed. Click a move to ask Trico for it.": "이 메뉴를 닫으면 플레이 중 화면 아래쪽에 트리코의 동작을 바로 표시합니다. 동작을 클릭하면 트리코에게 요청합니다."
+    "Shows Trico's moves as a bar at the bottom of the screen while you play, after this menu is closed. Click a move to ask Trico for it.": "이 메뉴를 닫으면 플레이 중 화면 아래쪽에 트리코의 동작을 바로 표시합니다. 동작을 클릭하면 트리코에게 요청합니다.",
+    "Boy's look": "소년의 모습",
+    "Look": "모습",
+    "The boy takes the look of one of the village children from the cutscenes. They are the game's own models. ICO horns can be worn on top. The outfits from the treasures change only the boy's own look. Stays on through new stages and loading a save, and is kept for the next start. Best tried in the in-game menu (Insert, Extras tab): there you see the change at once.": "소년이 컷신에 나오는 마을 아이 중 한 명의 모습이 됩니다. 게임 자체의 모델입니다. ICO 뿔은 그 위에 착용할 수 있습니다. 보물 의상은 소년 자신의 모습만 바꿉니다. 새 스테이지와 세이브 불러오기 후에도 유지되며 다음 실행 때도 저장됩니다. 게임 내 메뉴(Insert, 엑스트라 탭)에서 시험해 보는 것이 가장 좋습니다. 변화를 바로 볼 수 있습니다.",
+    "The boy (default)": "소년 (기본값)",
+    "Village child A": "마을 아이 A",
+    "Village child B": "마을 아이 B",
+    "Village child C": "마을 아이 C",
+    "Village child D": "마을 아이 D",
+    "Village child E": "마을 아이 E",
+    "Village child F": "마을 아이 F",
+    "Village child G": "마을 아이 G",
+    "Village child H": "마을 아이 H",
+    "Village child I": "마을 아이 I",
+    "Village child J": "마을 아이 J",
+    "Ghost child": "유령 아이"
   }
 }

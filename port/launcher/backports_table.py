@@ -180,6 +180,16 @@ MENU = [
           'save, and is kept for the next start.',
           choices=(('0', 'As in the story (default)'), ('1', 'Armour helmet'), ('2', 'Broken helmet'),
                    ('3', "The other Trico's mask"), ('4', 'No helmet'))),
+    _menu('Fun', 'boy_look', 'choice', '0', "Boy's look",
+          "The boy takes the look of one of the village children from the cutscenes. They are the game's "
+          "own models. ICO horns can be worn on top. "
+          'The outfits from the treasures change only the boy\'s own look. Stays on through new stages and '
+          'loading a save, and is kept for the next start. '
+          'Best tried in the in-game menu (Insert, Extras tab): there you see the change at once.',
+          choices=(('0', 'The boy (default)'), ('1', 'Village child A'), ('2', 'Village child B'),
+                   ('3', 'Village child C'), ('4', 'Village child D'), ('5', 'Village child E'),
+                   ('6', 'Village child F'), ('7', 'Village child G'), ('8', 'Village child H'),
+                   ('9', 'Village child I'), ('10', 'Village child J'), ('11', 'Ghost child'))),
     _menu('Fun', 'mod_plays', 'bool', '1', 'Trico plays',
           'A Trico behaviour the developers built and then sealed "for now": now and then he sniffs the boy '
           'and paws at him. It only happens where his cheek rubs can happen too, with the boy clear of ledges.'),
