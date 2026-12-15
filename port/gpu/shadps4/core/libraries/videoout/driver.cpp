@@ -25,6 +25,7 @@
 #include "tlg_graphics.h"
 #include "tlg_perf_stats.h"
 #include "tlg_core_types.h"
+#include "tlg_threads.h"
 #include "video_core/renderer_vulkan/vk_frame_capture.h"
 #include "common/debug.h"
 #include "common/thread.h"
@@ -105,6 +106,7 @@ void VideoOutDriver::RunPresenter(std::function<void()> work, bool if_idle) {
 
 void VideoOutDriver::SwapThread(std::stop_token token) {
     Common::SetCurrentThreadName("tlg:Present");
+    TlgThreads::MakeCritical(); // issue #169, TLG_GPU_THREAD_PRIORITY
     while (true) {
         std::function<void()> work;
         {

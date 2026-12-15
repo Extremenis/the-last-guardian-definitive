@@ -2861,6 +2861,51 @@ int main(int argc, char **argv) {
         return 1;
     }
     log_system_specs();
+#ifdef _WIN32
+    /* Issue #169: Windows power saving (power throttling / EcoQoS) may run a process's threads at
+     * low clocks and on efficiency cores, more so when its window is not in front. The game opts
+     * out, and the process runs a class above normal for the CPU and the GPU: ported from
+     * bloodborne_pc's RaiseProcessPriority (posix_win32.cpp, on by default there), thanks to
+     * @deadinside28. Windows 10 refuses the timer resolution flag (Windows 11 only): then execution
+     * speed alone. TLG_POWER_THROTTLING=1 keeps Windows' default; TLG_PROCESS_PRIORITY=normal|above|high
+     * (default above). */
+    {
+        const char *p = getenv("TLG_POWER_THROTTLING");
+        if (p && p[0] == '1') {
+            printf("Power throttling: Windows default (TLG_POWER_THROTTLING=1)\n");
+        } else {
+            struct { ULONG Version, ControlMask, StateMask; } state = {
+                1u /* PROCESS_POWER_THROTTLING_CURRENT_VERSION */,
+                0x1u | 0x4u /* EXECUTION_SPEED | IGNORE_TIMER_RESOLUTION */, 0u};
+            typedef BOOL (WINAPI *set_info_fn)(HANDLE, int, LPVOID, DWORD);
+            set_info_fn set = (set_info_fn)(void *)GetProcAddress(GetModuleHandleW(L"kernel32.dll"),
+                                                                 "SetProcessInformation");
+            BOOL ok = set && set(GetCurrentProcess(), 4 /* ProcessPowerThrottling */, &state, sizeof state);
+            if (set && !ok) {
+                state.ControlMask = 0x1u;
+                ok = set(GetCurrentProcess(), 4, &state, sizeof state);
+            }
+            printf("Power throttling: off for this process (%s)\n", ok ? "ok" : "refused");
+        }
+        const char *pp = getenv("TLG_PROCESS_PRIORITY");
+        if (pp && (!strcmp(pp, "normal") || !strcmp(pp, "0"))) {
+            printf("Process priority: normal (TLG_PROCESS_PRIORITY=%s)\n", pp);
+        } else {
+            const int high = pp && !strcmp(pp, "high");
+            const BOOL cpu = SetPriorityClass(GetCurrentProcess(),
+                                              high ? HIGH_PRIORITY_CLASS : ABOVE_NORMAL_PRIORITY_CLASS);
+            /* gdi32's D3DKMTSetProcessSchedulingPriorityClass: 3 above normal, 4 high. */
+            typedef LONG (WINAPI *gpu_prio_fn)(HANDLE, int);
+            int gpu = 0;
+            HMODULE gdi = LoadLibraryA("gdi32.dll");
+            gpu_prio_fn gpu_prio = gdi ? (gpu_prio_fn)(void *)GetProcAddress(
+                                             gdi, "D3DKMTSetProcessSchedulingPriorityClass") : NULL;
+            if (gpu_prio) gpu = gpu_prio(GetCurrentProcess(), high ? 4 : 3) == 0;
+            printf("Process priority: %s (CPU %s, GPU %s)\n", high ? "high" : "above normal",
+                   cpu ? "set" : "refused", gpu ? "set" : "refused");
+        }
+    }
+#endif
     if (!cpu_supported(missing, sizeof missing)) return 20;
     if (cpu_missing_sets) printf("CPU: missing %s\n", missing);
     /* TLG_ISA_REWRITE=0 never rewrites, =1 rewrites every emulated site (MOVBE,
