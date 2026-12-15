@@ -24,6 +24,7 @@
 #include "tlg_settings.h"
 #include "tlg_graphics.h"
 #include "tlg_perf_stats.h"
+#include "tlg_core_types.h"
 #include "video_core/renderer_vulkan/vk_frame_capture.h"
 #include "common/debug.h"
 #include "common/thread.h"
@@ -567,6 +568,10 @@ void VideoOutDriver::Flip(const Request& req) {
                                 std::min(100.0, busy * 100.0 / threads), threads, busy);
                 }
                 last_cpu_us = cpu_us;
+                // tlg (issue #169): fast vs slow cores (Intel performance/efficiency cores).
+                if (const std::string cores = TlgCoreTypes::TakeWindowLine(); !cores.empty()) {
+                    std::printf("%s\n", cores.c_str());
+                }
                 // tlg (issue #149): system RAM per window, next to the video memory lines.
                 std::printf("RAM stats: %s\n",
                             TlgPerfStats::FormatRam(TlgPerfStats::ReadRam()).c_str());

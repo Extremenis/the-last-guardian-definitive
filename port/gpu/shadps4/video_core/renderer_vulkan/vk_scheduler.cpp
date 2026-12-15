@@ -22,6 +22,7 @@
 #include "video_core/renderer_vulkan/vk_instance.h"
 #include "video_core/renderer_vulkan/vk_scheduler.h"
 #include "tlg_threads.h"
+#include "tlg_core_types.h"
 
 namespace Vulkan {
 
@@ -312,6 +313,7 @@ void Scheduler::RecorderThread(std::stop_token stoken) {
         }
         // current_cmdbuf only changes after SyncRecording(), which waits for this thread.
         chunk->Execute(current_cmdbuf);
+        TlgCoreTypes::Sample(TlgCoreTypes::Recorder); // issue #169
         {
             std::scoped_lock lk{recorder_mutex};
             free_chunks.push_back(std::move(chunk));
