@@ -1443,6 +1443,11 @@
     "Full and glowing": "Tam ve parlayan",
     "Tattoos": "Dövmeler",
     "The tattoos on the boy's skin fade as the story goes on. None hides them, Full keeps them as they are at the start, Full and glowing adds the glow they get at times in the story, Faded shows them at their thinnest. Only his skin changes, his clothes stay as they are. These are the game's own tattoos, and your save keeps its own level. Stays on through new stages and loading a save, and is kept for the next start.": "Çocuğun tenindeki dövmeler hikâye ilerledikçe solar. Yok onları gizler, Tam onları başlangıçtaki gibi gösterir, Tam ve parlayan hikâyede zaman zaman görülen parıltıyı ekler, Solmuş onları en ince hâlleriyle gösterir. Yalnızca teni değişir, kıyafetleri olduğu gibi kalır. Bunlar oyunun kendi dövmeleridir ve kayıt dosyası kendi seviyesini korur. Yeni bölümlerde ve kayıt yüklerken açık kalır, bir sonraki başlatma için de saklanır.",
-    "Faded": "Solmuş"
+    "Faded": "Solmuş",
+    "%s could not start: some of its files are missing from the game folder. Reinstalling the game puts them back. Anti-aliasing is now set to FSR 3.1.": "%s başlatılamadı: oyun klasöründe bazı dosyaları eksik. Oyunu yeniden yüklemek onları geri getirir. Kenar yumuşatma artık FSR 3.1 olarak ayarlandı.",
+    "DLSS needs an NVIDIA RTX graphics card and an up-to-date graphics driver. Anti-aliasing is now set to FSR 3.1.": "DLSS için NVIDIA RTX ekran kartı ve güncel bir ekran kartı sürücüsü gerekir. Kenar yumuşatma artık FSR 3.1 olarak ayarlandı.",
+    "%s does not run on this graphics card. Anti-aliasing is now set to FSR 3.1.": "%s bu ekran kartında çalışmıyor. Kenar yumuşatma artık FSR 3.1 olarak ayarlandı.",
+    "%s could not start. Updating the graphics driver may help. Anti-aliasing is now set to FSR 3.1.": "%s başlatılamadı. Ekran kartı sürücüsünü güncellemek yardımcı olabilir. Kenar yumuşatma artık FSR 3.1 olarak ayarlandı.",
+    "%s stopped working. FSR 3.1 is used until the game is restarted.": "%s çalışmayı durdurdu. Oyun yeniden başlatılana kadar FSR 3.1 kullanılıyor."
   }
 }

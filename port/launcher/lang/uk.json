@@ -1443,6 +1443,11 @@
     "Full and glowing": "Повністю і світяться",
     "Tattoos": "Татуювання",
     "The tattoos on the boy's skin fade as the story goes on. None hides them, Full keeps them as they are at the start, Full and glowing adds the glow they get at times in the story, Faded shows them at their thinnest. Only his skin changes, his clothes stay as they are. These are the game's own tattoos, and your save keeps its own level. Stays on through new stages and loading a save, and is kept for the next start.": "Татуювання на шкірі хлопчика бліднуть із розвитком історії. «Немає» ховає їх, «Повністю» показує їх як на початку, «Повністю і світяться» додає сяйво, яке іноді з'являється в історії, «Бліді» показує їх найтоншими. Змінюється лише його шкіра, одяг лишається таким, як є. Це власні татуювання гри, а збереження зберігає свій рівень. Зберігається в нових етапах і під час завантаження збереження, а також запам'ятовується до наступного запуску.",
-    "Faded": "Бліді"
+    "Faded": "Бліді",
+    "%s could not start: some of its files are missing from the game folder. Reinstalling the game puts them back. Anti-aliasing is now set to FSR 3.1.": "Не вдалося запустити %s: у теці гри бракує деяких його файлів. Перевстановлення гри поверне їх. Згладжування тепер встановлено на FSR 3.1.",
+    "DLSS needs an NVIDIA RTX graphics card and an up-to-date graphics driver. Anti-aliasing is now set to FSR 3.1.": "DLSS потребує відеокарти NVIDIA RTX і оновленого графічного драйвера. Згладжування тепер встановлено на FSR 3.1.",
+    "%s does not run on this graphics card. Anti-aliasing is now set to FSR 3.1.": "%s не працює на цій відеокарті. Згладжування тепер встановлено на FSR 3.1.",
+    "%s could not start. Updating the graphics driver may help. Anti-aliasing is now set to FSR 3.1.": "Не вдалося запустити %s. Оновлення графічного драйвера може допомогти. Згладжування тепер встановлено на FSR 3.1.",
+    "%s stopped working. FSR 3.1 is used until the game is restarted.": "%s перестав працювати. До перезапуску гри використовується FSR 3.1."
   }
 }

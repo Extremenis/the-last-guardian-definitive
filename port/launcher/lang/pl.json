@@ -1443,6 +1443,11 @@
     "Full and glowing": "Pełne i świecące",
     "Tattoos": "Tatuaże",
     "The tattoos on the boy's skin fade as the story goes on. None hides them, Full keeps them as they are at the start, Full and glowing adds the glow they get at times in the story, Faded shows them at their thinnest. Only his skin changes, his clothes stay as they are. These are the game's own tattoos, and your save keeps its own level. Stays on through new stages and loading a save, and is kept for the next start.": "Tatuaże na skórze chłopca bledną wraz z postępem historii. Brak je ukrywa, Pełne pokazuje je takie jak na początku, Pełne i świecące dodaje blask, który czasem mają w historii, Wyblakłe pokazuje je najcieńsze. Zmienia się tylko jego skóra, ubranie zostaje bez zmian. To własne tatuaże gry, a zapis gry zachowuje swój własny poziom. Zostaje w nowych etapach i po wczytaniu zapisu oraz jest zapamiętywany na następne uruchomienie.",
-    "Faded": "Wyblakłe"
+    "Faded": "Wyblakłe",
+    "%s could not start: some of its files are missing from the game folder. Reinstalling the game puts them back. Anti-aliasing is now set to FSR 3.1.": "Nie udało się uruchomić %s: w folderze gry brakuje części jego plików. Ponowna instalacja gry je przywróci. Wygładzanie krawędzi ustawiono teraz na FSR 3.1.",
+    "DLSS needs an NVIDIA RTX graphics card and an up-to-date graphics driver. Anti-aliasing is now set to FSR 3.1.": "DLSS wymaga karty graficznej NVIDIA RTX i aktualnego sterownika grafiki. Wygładzanie krawędzi ustawiono teraz na FSR 3.1.",
+    "%s does not run on this graphics card. Anti-aliasing is now set to FSR 3.1.": "%s nie działa na tej karcie graficznej. Wygładzanie krawędzi ustawiono teraz na FSR 3.1.",
+    "%s could not start. Updating the graphics driver may help. Anti-aliasing is now set to FSR 3.1.": "Nie udało się uruchomić %s. Aktualizacja sterownika grafiki może pomóc. Wygładzanie krawędzi ustawiono teraz na FSR 3.1.",
+    "%s stopped working. FSR 3.1 is used until the game is restarted.": "%s przestał działać. Do ponownego uruchomienia gry używany jest FSR 3.1."
   }
 }

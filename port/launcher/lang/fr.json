@@ -1431,6 +1431,11 @@
     "Full and glowing": "Complets et lumineux",
     "Tattoos": "Tatouages",
     "The tattoos on the boy's skin fade as the story goes on. None hides them, Full keeps them as they are at the start, Full and glowing adds the glow they get at times in the story, Faded shows them at their thinnest. Only his skin changes, his clothes stay as they are. These are the game's own tattoos, and your save keeps its own level. Stays on through new stages and loading a save, and is kept for the next start.": "Les tatouages sur la peau du garçon s'estompent au fil de l'histoire. Aucun les masque, Complets les montre comme au début, Complets et lumineux ajoute la lueur qu'ils ont parfois dans l'histoire, Estompés les montre au plus fin. Seule sa peau change, ses vêtements restent tels quels. Ce sont les tatouages du jeu lui-même, et la sauvegarde garde son propre niveau. Reste actif dans les nouvelles zones et au chargement d'une sauvegarde, et est conservé pour le prochain lancement.",
-    "Faded": "Estompés"
+    "Faded": "Estompés",
+    "%s could not start: some of its files are missing from the game folder. Reinstalling the game puts them back. Anti-aliasing is now set to FSR 3.1.": "%s n'a pas pu démarrer : certains de ses fichiers manquent dans le dossier du jeu. Réinstaller le jeu les remet en place. L'anticrénelage est maintenant réglé sur FSR 3.1.",
+    "DLSS needs an NVIDIA RTX graphics card and an up-to-date graphics driver. Anti-aliasing is now set to FSR 3.1.": "DLSS nécessite une carte graphique NVIDIA RTX et un pilote graphique à jour. L'anticrénelage est maintenant réglé sur FSR 3.1.",
+    "%s does not run on this graphics card. Anti-aliasing is now set to FSR 3.1.": "%s ne fonctionne pas sur cette carte graphique. L'anticrénelage est maintenant réglé sur FSR 3.1.",
+    "%s could not start. Updating the graphics driver may help. Anti-aliasing is now set to FSR 3.1.": "%s n'a pas pu démarrer. Mettre à jour le pilote graphique peut aider. L'anticrénelage est maintenant réglé sur FSR 3.1.",
+    "%s stopped working. FSR 3.1 is used until the game is restarted.": "%s a cessé de fonctionner. FSR 3.1 est utilisé jusqu'au redémarrage du jeu."
   }
 }

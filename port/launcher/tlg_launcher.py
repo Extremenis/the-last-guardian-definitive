@@ -2012,6 +2012,7 @@ class Launcher:
         if tlg_run.userdata.external_launcher() and os.environ.get('TLG_GAME_DIR'):
             self.settings['game_dir'] = os.environ['TLG_GAME_DIR']
         langpack.apply(langpack.resolve(self.settings.get('ui_language', 'en')))
+        tlg_run.select_first_aa(self.settings)   # nothing chosen yet: the Video page shows the pick
         self.process = None
         self.lines = queue.Queue()
         for sequence in ('<MouseWheel>', '<Button-4>', '<Button-5>', '<Shift-MouseWheel>'):

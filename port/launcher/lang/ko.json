@@ -1443,6 +1443,11 @@
     "Full and glowing": "전신 + 빛남",
     "Tattoos": "문신",
     "The tattoos on the boy's skin fade as the story goes on. None hides them, Full keeps them as they are at the start, Full and glowing adds the glow they get at times in the story, Faded shows them at their thinnest. Only his skin changes, his clothes stay as they are. These are the game's own tattoos, and your save keeps its own level. Stays on through new stages and loading a save, and is kept for the next start.": "소년의 피부에 있는 문신은 이야기가 진행될수록 옅어집니다. 없음은 문신을 숨기고, 전신은 처음 모습 그대로 보여 주며, 전신 + 빛남은 이야기 속에서 가끔 나타나는 빛을 더하고, 옅음은 가장 옅은 모습으로 보여 줍니다. 피부만 바뀌고 옷은 그대로입니다. 게임 본래의 문신이며, 세이브 데이터의 단계는 그대로 유지됩니다. 새 스테이지와 세이브 불러오기 후에도 유지되며 다음 실행 때도 저장됩니다.",
-    "Faded": "옅음"
+    "Faded": "옅음",
+    "%s could not start: some of its files are missing from the game folder. Reinstalling the game puts them back. Anti-aliasing is now set to FSR 3.1.": "%s을(를) 시작할 수 없습니다: 게임 폴더에 일부 파일이 없습니다. 게임을 다시 설치하면 복구됩니다. 안티앨리어싱이 FSR 3.1로 설정되었습니다.",
+    "DLSS needs an NVIDIA RTX graphics card and an up-to-date graphics driver. Anti-aliasing is now set to FSR 3.1.": "DLSS는 NVIDIA RTX 그래픽 카드와 최신 그래픽 드라이버가 필요합니다. 안티앨리어싱이 FSR 3.1로 설정되었습니다.",
+    "%s does not run on this graphics card. Anti-aliasing is now set to FSR 3.1.": "%s은(는) 이 그래픽 카드에서 실행되지 않습니다. 안티앨리어싱이 FSR 3.1로 설정되었습니다.",
+    "%s could not start. Updating the graphics driver may help. Anti-aliasing is now set to FSR 3.1.": "%s을(를) 시작할 수 없습니다. 그래픽 드라이버를 업데이트하면 해결될 수 있습니다. 안티앨리어싱이 FSR 3.1로 설정되었습니다.",
+    "%s stopped working. FSR 3.1 is used until the game is restarted.": "%s이(가) 작동을 멈췄습니다. 게임을 다시 시작할 때까지 FSR 3.1을 사용합니다."
   }
 }

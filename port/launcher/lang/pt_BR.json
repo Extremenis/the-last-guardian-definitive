@@ -1425,6 +1425,11 @@
     "Full and glowing": "Completas e brilhantes",
     "Tattoos": "Tatuagens",
     "The tattoos on the boy's skin fade as the story goes on. None hides them, Full keeps them as they are at the start, Full and glowing adds the glow they get at times in the story, Faded shows them at their thinnest. Only his skin changes, his clothes stay as they are. These are the game's own tattoos, and your save keeps its own level. Stays on through new stages and loading a save, and is kept for the next start.": "As tatuagens na pele do menino desbotam conforme a história avança. Nenhuma as esconde, Completas mostra como no início, Completas e brilhantes adiciona o brilho que elas às vezes têm na história, Desbotadas mostra no ponto mais fraco. Só a pele dele muda, as roupas continuam como estão. São as tatuagens do próprio jogo, e o save mantém o próprio nível. Continua ativo em novas fases e ao carregar um save, e fica salvo para o próximo início.",
-    "Faded": "Desbotadas"
+    "Faded": "Desbotadas",
+    "%s could not start: some of its files are missing from the game folder. Reinstalling the game puts them back. Anti-aliasing is now set to FSR 3.1.": "Não foi possível iniciar o %s: alguns dos seus arquivos estão faltando na pasta do jogo. Reinstalar o jogo os restaura. O antisserrilhamento agora está em FSR 3.1.",
+    "DLSS needs an NVIDIA RTX graphics card and an up-to-date graphics driver. Anti-aliasing is now set to FSR 3.1.": "O DLSS precisa de uma placa de vídeo NVIDIA RTX e de um driver de vídeo atualizado. O antisserrilhamento agora está em FSR 3.1.",
+    "%s does not run on this graphics card. Anti-aliasing is now set to FSR 3.1.": "O %s não funciona nesta placa de vídeo. O antisserrilhamento agora está em FSR 3.1.",
+    "%s could not start. Updating the graphics driver may help. Anti-aliasing is now set to FSR 3.1.": "Não foi possível iniciar o %s. Atualizar o driver de vídeo pode ajudar. O antisserrilhamento agora está em FSR 3.1.",
+    "%s stopped working. FSR 3.1 is used until the game is restarted.": "O %s parou de funcionar. O FSR 3.1 é usado até o jogo ser reiniciado."
   }
 }

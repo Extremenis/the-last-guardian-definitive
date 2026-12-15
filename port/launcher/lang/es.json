@@ -1431,6 +1431,11 @@
     "Full and glowing": "Completos y brillantes",
     "Tattoos": "Tatuajes",
     "The tattoos on the boy's skin fade as the story goes on. None hides them, Full keeps them as they are at the start, Full and glowing adds the glow they get at times in the story, Faded shows them at their thinnest. Only his skin changes, his clothes stay as they are. These are the game's own tattoos, and your save keeps its own level. Stays on through new stages and loading a save, and is kept for the next start.": "Los tatuajes de la piel del niño se desvanecen a medida que avanza la historia. Ninguno los oculta, Completos los muestra como al principio, Completos y brillantes añade el brillo que tienen a veces en la historia, Desvanecidos los muestra en su forma más tenue. Solo cambia su piel, su ropa se queda como está. Son los tatuajes propios del juego, y la partida guardada conserva su propio nivel. Se mantiene en nuevas fases y al cargar una partida, y se guarda para el próximo inicio.",
-    "Faded": "Desvanecidos"
+    "Faded": "Desvanecidos",
+    "%s could not start: some of its files are missing from the game folder. Reinstalling the game puts them back. Anti-aliasing is now set to FSR 3.1.": "%s no pudo iniciarse: faltan algunos de sus archivos en la carpeta del juego. Reinstalar el juego los recupera. El antialiasing ahora está en FSR 3.1.",
+    "DLSS needs an NVIDIA RTX graphics card and an up-to-date graphics driver. Anti-aliasing is now set to FSR 3.1.": "DLSS necesita una tarjeta gráfica NVIDIA RTX y un controlador gráfico actualizado. El antialiasing ahora está en FSR 3.1.",
+    "%s does not run on this graphics card. Anti-aliasing is now set to FSR 3.1.": "%s no funciona en esta tarjeta gráfica. El antialiasing ahora está en FSR 3.1.",
+    "%s could not start. Updating the graphics driver may help. Anti-aliasing is now set to FSR 3.1.": "%s no pudo iniciarse. Actualizar el controlador gráfico puede ayudar. El antialiasing ahora está en FSR 3.1.",
+    "%s stopped working. FSR 3.1 is used until the game is restarted.": "%s ha dejado de funcionar. Se usa FSR 3.1 hasta que se reinicie el juego."
   }
 }

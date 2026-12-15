@@ -449,5 +449,10 @@
  "Photo mode off",
  "Quitting...",
  "Quitting... (release to cancel)",
- "Not this key: use Ctrl or Alt with a letter or number, or an F key."
+ "Not this key: use Ctrl or Alt with a letter or number, or an F key.",
+ "%s could not start: some of its files are missing from the game folder. Reinstalling the game puts them back. Anti-aliasing is now set to FSR 3.1.",
+ "DLSS needs an NVIDIA RTX graphics card and an up-to-date graphics driver. Anti-aliasing is now set to FSR 3.1.",
+ "%s does not run on this graphics card. Anti-aliasing is now set to FSR 3.1.",
+ "%s could not start. Updating the graphics driver may help. Anti-aliasing is now set to FSR 3.1.",
+ "%s stopped working. FSR 3.1 is used until the game is restarted."
 ]

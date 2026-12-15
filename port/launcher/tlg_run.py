@@ -985,6 +985,78 @@ def texture_packs(folder):
     return sorted(entry.name for entry in folder.iterdir() if (entry / 'index.txt').is_file())
 
 
+def ini_int(ini, key, default):
+    """A tlg.ini number as the game reads it (TlgSettings::Set: C atoi; a key that is not there keeps the default)."""
+    if key not in ini:
+        return default
+    match = re.match(r'[ \t\n\v\f\r]*([+-]?[0-9]+)', ini[key])
+    return int(match.group(1)) if match else 0
+
+
+DLSS_FILES = ('tlg_dlss.dll', 'nvngx_dlss.dll') if os.name == 'nt' else ('libtlg_dlss.so',)
+
+
+def missing_files(names, folder=None):
+    """The names in `names` that are not files in `folder` (the game's folder, out/, by default)."""
+    folder = Path(folder) if folder is not None else OUT_DIR
+    return [n for n in names if not (folder / n).is_file()]
+
+
+def fsr4_installed(env=None):
+    """FSR 4's model files: TLG_FSR4_DIR, else the fsr4_shaders folder next to the launcher (as game_env passes it)."""
+    env = os.environ if env is None else env
+    folder = Path(env['TLG_FSR4_DIR']) if env.get('TLG_FSR4_DIR') else PORT_DIR / 'fsr4_shaders'
+    return folder.is_dir() and any(folder.iterdir())
+
+
+def gpu_card(settings=None):
+    """(vendor, device, name) of the card the game will use (the GPU choice, else the game's own pick):
+    out/tlg-gpu-capabilities --card. None when the tool is missing or fails."""
+    tool = OUT_DIR / ('tlg-gpu-capabilities.exe' if os.name == 'nt' else 'tlg-gpu-capabilities')
+    if not tool.is_file():
+        return None
+    env = dict(os.environ)
+    if settings is not None and int(settings.get('gpu_id', -1)) >= 0:
+        env['TLG_GPU_ID'] = str(int(settings['gpu_id']))
+    try:
+        out = subprocess.run([str(tool), '--card'], capture_output=True, text=True, timeout=10, env=env,
+                             **(detach_options() if os.name == 'nt' else {})).stdout
+        vendor, device, name = out.splitlines()[0].split('\t', 2)
+        return int(vendor, 16), int(device, 16), name
+    except (OSError, subprocess.SubprocessError, ValueError, IndexError):
+        return None
+
+
+def first_aa_pick(card, ini, env=None):
+    """The anti-aliasing the launcher selects while the player has chosen none (owner 2026-12-15):
+    DLSS on an NVIDIA RTX card with the DLSS files in place (and no failed DLSS check in tlg.ini),
+    else FSR 4 on an RX 9000 card (RDNA 4, PCI 0x75xx: there it runs fast) with its files, else FSR 3.1."""
+    vendor, device, name = card
+    if (vendor == 0x10de and 'RTX' in name.upper() and not missing_files(DLSS_FILES)
+            and ini.get('dlss_supported') != '0'):
+        return 'dlss'
+    if vendor == 0x1002 and (device & 0xff00) == 0x7500 and fsr4_installed(env) and ini.get('fsr4_supported') != '0':
+        return 'fsr4'
+    return 'fsr3'
+
+
+def select_first_aa(settings=None):
+    """With no anti-aliasing chosen yet (tlg.ini without aa_row, anti-aliasing not turned off), writes
+    first_aa_pick as the choice, so the launcher shows it and the game runs it. Returns the pick, or None
+    (a choice exists, or the card is unknown: the game then runs its own default)."""
+    path = user_dir() / 'tlg.ini'
+    ini = read_ini(path) if path.is_file() else {}
+    if ini_int(ini, 'aa_row', 0) != 0 or ini.get('dlaa', '1') in ('0', ''):
+        return None
+    card = gpu_card(settings)
+    if card is None:
+        return None
+    pick = first_aa_pick(card, ini)
+    update_ini(path, {'aa_row': 1, 'upscaler': pick})
+    print(f'Anti-aliasing: none chosen yet; selected {pick} for {card[2]}', flush=True)
+    return pick
+
+
 def build_env(settings, extra=None):
     env = dict(os.environ)
     for key, value in DEFAULT_ENV.items():
@@ -1278,6 +1350,7 @@ def launch(settings, seconds=0, extra_env=None, detached=False, header=()):
         'menu_confirm': settings.get('menu_confirm', 'cross'),
         'key_map': key_map_spec(key_map) if isinstance(key_map, dict) else str(key_map),
     })
+    select_first_aa(settings)   # --play and a launcher that never showed the Video page
     ini = read_ini(data / 'tlg.ini')
     env = build_env(settings, extra_env)
     # built once per MODELS_VERSION and game language: the hint pictures (issue #136) and the Exit

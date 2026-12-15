@@ -1431,6 +1431,11 @@
     "Full and glowing": "全身・発光",
     "Tattoos": "刺青",
     "The tattoos on the boy's skin fade as the story goes on. None hides them, Full keeps them as they are at the start, Full and glowing adds the glow they get at times in the story, Faded shows them at their thinnest. Only his skin changes, his clothes stay as they are. These are the game's own tattoos, and your save keeps its own level. Stays on through new stages and loading a save, and is kept for the next start.": "少年の肌の刺青は物語が進むにつれて薄れていきます。「なし」は刺青を隠し、「全身」は最初の状態で表示し、「全身・発光」は物語の中で時々見られる光も加え、「薄い」は最も薄い状態で表示します。変わるのは肌だけで、服はそのままです。ゲーム本来の刺青で、セーブデータの段階は変わりません。新しいステージやセーブデータのロード後もそのままで、次回の起動にも引き継がれます。",
-    "Faded": "薄い"
+    "Faded": "薄い",
+    "%s could not start: some of its files are missing from the game folder. Reinstalling the game puts them back. Anti-aliasing is now set to FSR 3.1.": "%s を開始できませんでした：ゲームフォルダーに一部のファイルがありません。ゲームを再インストールすると元に戻ります。アンチエイリアスは FSR 3.1 に設定されました。",
+    "DLSS needs an NVIDIA RTX graphics card and an up-to-date graphics driver. Anti-aliasing is now set to FSR 3.1.": "DLSS には NVIDIA RTX グラフィックカードと最新のグラフィックドライバーが必要です。アンチエイリアスは FSR 3.1 に設定されました。",
+    "%s does not run on this graphics card. Anti-aliasing is now set to FSR 3.1.": "%s はこのグラフィックカードでは動作しません。アンチエイリアスは FSR 3.1 に設定されました。",
+    "%s could not start. Updating the graphics driver may help. Anti-aliasing is now set to FSR 3.1.": "%s を開始できませんでした。グラフィックドライバーを更新すると解決する場合があります。アンチエイリアスは FSR 3.1 に設定されました。",
+    "%s stopped working. FSR 3.1 is used until the game is restarted.": "%s が動作しなくなりました。ゲームを再起動するまで FSR 3.1 を使用します。"
   }
 }

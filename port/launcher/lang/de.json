@@ -1431,6 +1431,11 @@
     "Full and glowing": "Vollständig und leuchtend",
     "Tattoos": "Tätowierungen",
     "The tattoos on the boy's skin fade as the story goes on. None hides them, Full keeps them as they are at the start, Full and glowing adds the glow they get at times in the story, Faded shows them at their thinnest. Only his skin changes, his clothes stay as they are. These are the game's own tattoos, and your save keeps its own level. Stays on through new stages and loading a save, and is kept for the next start.": "Die Tätowierungen auf der Haut des Jungen verblassen im Lauf der Geschichte. Keine blendet sie aus, Vollständig zeigt sie so wie am Anfang, Vollständig und leuchtend fügt das Leuchten hinzu, das sie in der Geschichte manchmal haben, Verblasst zeigt sie am dünnsten. Nur seine Haut ändert sich, seine Kleidung bleibt, wie sie ist. Es sind die eigenen Tätowierungen des Spiels, und der Spielstand behält seine eigene Stufe. Bleibt bei neuen Abschnitten und beim Laden eines Spielstands erhalten und wird für den nächsten Start gespeichert.",
-    "Faded": "Verblasst"
+    "Faded": "Verblasst",
+    "%s could not start: some of its files are missing from the game folder. Reinstalling the game puts them back. Anti-aliasing is now set to FSR 3.1.": "%s konnte nicht starten: Einige seiner Dateien fehlen im Spielordner. Eine Neuinstallation des Spiels stellt sie wieder her. Kantenglättung ist jetzt auf FSR 3.1 gestellt.",
+    "DLSS needs an NVIDIA RTX graphics card and an up-to-date graphics driver. Anti-aliasing is now set to FSR 3.1.": "DLSS benötigt eine NVIDIA-RTX-Grafikkarte und einen aktuellen Grafiktreiber. Kantenglättung ist jetzt auf FSR 3.1 gestellt.",
+    "%s does not run on this graphics card. Anti-aliasing is now set to FSR 3.1.": "%s läuft nicht auf dieser Grafikkarte. Kantenglättung ist jetzt auf FSR 3.1 gestellt.",
+    "%s could not start. Updating the graphics driver may help. Anti-aliasing is now set to FSR 3.1.": "%s konnte nicht starten. Ein Update des Grafiktreibers kann helfen. Kantenglättung ist jetzt auf FSR 3.1 gestellt.",
+    "%s stopped working. FSR 3.1 is used until the game is restarted.": "%s funktioniert nicht mehr. Bis zum Neustart des Spiels wird FSR 3.1 verwendet."
   }
 }

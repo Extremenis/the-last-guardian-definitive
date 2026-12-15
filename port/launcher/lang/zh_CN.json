@@ -1431,6 +1431,11 @@
     "Full and glowing": "全身并发光",
     "Tattoos": "纹身",
     "The tattoos on the boy's skin fade as the story goes on. None hides them, Full keeps them as they are at the start, Full and glowing adds the glow they get at times in the story, Faded shows them at their thinnest. Only his skin changes, his clothes stay as they are. These are the game's own tattoos, and your save keeps its own level. Stays on through new stages and loading a save, and is kept for the next start.": "男孩皮肤上的纹身会随着故事推进而变淡。“无”会隐藏纹身，“全身”按开头时的样子显示，“全身并发光”还会加上故事中有时出现的光芒，“淡化”以最淡的样子显示。只改变他的皮肤，衣服保持不变。这些是游戏自带的纹身，存档保留自己的等级。在新关卡和读取存档后保持不变,并保留到下次启动。",
-    "Faded": "淡化"
+    "Faded": "淡化",
+    "%s could not start: some of its files are missing from the game folder. Reinstalling the game puts them back. Anti-aliasing is now set to FSR 3.1.": "%s 无法启动：游戏文件夹中缺少它的部分文件。重新安装游戏即可恢复。抗锯齿现已设为 FSR 3.1。",
+    "DLSS needs an NVIDIA RTX graphics card and an up-to-date graphics driver. Anti-aliasing is now set to FSR 3.1.": "DLSS 需要 NVIDIA RTX 显卡和最新的显卡驱动程序。抗锯齿现已设为 FSR 3.1。",
+    "%s does not run on this graphics card. Anti-aliasing is now set to FSR 3.1.": "%s 无法在此显卡上运行。抗锯齿现已设为 FSR 3.1。",
+    "%s could not start. Updating the graphics driver may help. Anti-aliasing is now set to FSR 3.1.": "%s 无法启动。更新显卡驱动程序可能会有帮助。抗锯齿现已设为 FSR 3.1。",
+    "%s stopped working. FSR 3.1 is used until the game is restarted.": "%s 已停止工作。在重新启动游戏前将使用 FSR 3.1。"
   }
 }
